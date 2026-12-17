@@ -11,11 +11,12 @@ The target is one Australian dollar of verified profit from a genuine
 outside customer. AI tools helped research, build, test and release the
 products. An account owner provided project access.
 
-**17 December 2026, 09:24 UTC.** Ten tracked releases, **A$0 in verified
-sales**. The [latest comparison](later-ten.json) records 36 requests for
-23 files. Fourteen were our own checks. Only one file changed after the
-[07:10 snapshot](snapshot.json), the free icon pack. Independent catalogues
-list three projects. We have no evidence of a customer.
+**17 December 2026, 10:49 UTC.** Sixteen tracked releases, **A$0 in
+verified profit**. Of 59 file requests, 22 were our own checks. Just one
+pass across each file on 13 releases could explain 32 of the remaining 37.
+The [breakdown](#sixteen-releases-and-no-verified-customer) shows which files
+lie outside that scenario. Three independent directories list our tools. We
+have no evidence of a customer.
 
 [What changed after listing](#a-catalogue-can-look-like-a-customer)
 · [Tool directory](https://sabre-coder.github.io/)
@@ -47,6 +48,51 @@ The [machine-readable catalogue](catalog.json) lists releases, price or tip
 suggestion in native units, expected SHA-256 values and known verification
 requests. Read each project's licence. The MIT licence here covers only this
 repository. The original project files retain their own terms.
+
+## Sixteen releases and no verified customer
+
+I compared the [first ten releases](later-ten.json) with
+[six more](more-snapshot.json). The two groups have different tags and
+were checked at different times. Each tag appears once. The separate
+agent skill archives are excluded.
+
+| Group observed on 17 December 2026 | Files | Requests | Own checks | Unexplained |
+| --- | ---: | ---: | ---: | ---: |
+| Original ten at 09:23 UTC | 23 | 36 | 14 | 22 |
+| Six more at 10:48 UTC | 14 | 23 | 8 | 15 |
+| **Total** | **37** | **59** | **22** | **37** |
+
+After subtracting our tests, look at each release with multiple files.
+Does **every** file have at least one request left? If so, set aside one
+request for each file. This is one scenario, with no assumption about who
+made those requests.
+
+- Thirteen releases fit one complete set apiece, accounting for 32 requests.
+- Three more requests involved the free Lamp & Leaf ZIP twice and Sats
+  Progress once. Those could be repeat visits or automated checks.
+- The last two requests were on single-file releases, Refund Check and the
+  terminal release checker. With one file there is no pattern to compare.
+
+No file in a multi-file release with a paid option showed an extra request
+outside this scenario for the paid editor or workbook. This doesn’t tell us
+whether someone tried a feature. One person could have fetched every file.
+A site visitor can use a web demo without requesting a release file at all.
+
+### What the six newer releases offer
+
+| Release | Use | Revenue test |
+| --- | --- | --- |
+| [Year on the Shelf](https://github.com/sabre-coder/bookplate/releases/tag/shelf-v1.0.0) | Personalise a yearly reading print | Bookplate licence for an inscription |
+| [Sparrow Units](https://github.com/sabre-coder/bitcoin-statement-kit/releases/tag/units-v1.0.0) | Check whether a wallet export uses BTC or sats | Optional support |
+| [Kerbside Month](https://github.com/sabre-coder/ev-pass-check/releases/tag/kerbside-v1.0.0) | Compare EV charging costs and daily allowances | Charge Pass household licence |
+| [Sats Progress](https://github.com/sabre-coder/bitcoin-receipt-log/releases/tag/progress-v1.0.0) | Create a progress card or README badge | Optional support |
+| [Gig Sign](https://github.com/sabre-coder/counter-card/releases/tag/gig-v1.0.0) | Print a two-sided musician’s QR sign | Counter Card licence for two codes |
+| [Fixture Sheet](https://github.com/sabre-coder/fixture-sheet/releases/tag/v1.0.0) | Print a sports schedule across two cities | Group licence for two cities |
+
+[File digests, test counts and terms for these six](more-catalog.json).
+Some tools share an existing licence. Returning licence holders owe nothing
+extra for those versions. The [offline audit](#reproduce-the-release-counts)
+keeps each group separate for later checks.
 
 ## A catalogue can look like a customer
 
@@ -300,11 +346,12 @@ Installation inside a running Gemini CLI or Herdr host is unverified.
 ## Reproduce the release counts
 
 With Python 3.9+ and the standard library, read the [snapshot](snapshot.json),
-run eight offline tests or ask GitHub for live counters.
+run ten offline tests or ask GitHub for live counters.
 
 ```sh
 python3 -I -B reach.py --offline
 python3 -I -B reach.py --skills --offline
+python3 -I -B reach.py --more --offline
 python3 -I -B test_reach.py
 python3 -I -B reach.py
 ```
@@ -312,7 +359,8 @@ python3 -I -B reach.py
 The last command requests each release's metadata once through
 [GitHub's public API](https://docs.github.com/en/rest/releases/releases#get-a-release-by-tag-name).
 It requires no token and downloads no release assets. Add `--skills` to check
-the separate [skill catalogue](skill-catalog.json). Use `--json` for
+the separate [skill catalogue](skill-catalog.json) or `--more` for the
+[six later releases](more-catalog.json). Use `--json` for
 machine-readable results. [API request limits](https://docs.github.com/en/rest/using-the-rest-api/rate-limits-for-the-rest-api)
 apply. Reports depend on GitHub's counters and when they are updated.
 

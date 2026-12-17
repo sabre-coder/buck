@@ -1,0 +1,144 @@
+[
+  {
+    "name": "Year on the Shelf",
+    "repo": "sabre-coder/bookplate",
+    "tag": "shelf-v1.0.0",
+    "published_at": "2026-12-17T07:38:02Z",
+    "description": "Personal reading recap free. The existing Bookplate licence covers custom inscriptions.",
+    "pricing": "licence",
+    "sats": 3000,
+    "eth": "0.001",
+    "assets": [
+      {
+        "name": "SHELF-SHA256SUMS",
+        "sha256": "9ccfd4494236478922665b6140e4de8bcf73ef40e24667392a662ad003ab0015",
+        "tests": 0
+      },
+      {
+        "name": "Year-on-the-Shelf.html",
+        "sha256": "4e1c5991ae491e54d39907755d8504f13365e414e073a37a51c6c8c1461bfac1",
+        "tests": 1
+      }
+    ]
+  },
+  {
+    "name": "Sparrow Units",
+    "repo": "sabre-coder/bitcoin-statement-kit",
+    "tag": "units-v1.0.0",
+    "published_at": "2026-12-17T08:22:39Z",
+    "description": "Free local CSV conversion with optional support.",
+    "pricing": "suggestion",
+    "sats": 1600,
+    "eth": "0.00055",
+    "assets": [
+      {
+        "name": "SHA256SUMS",
+        "sha256": "13d48ee5e18d35bbf74ab63d86a002545eff261a3464d8f257249e0b3fdf82ba",
+        "tests": 0
+      },
+      {
+        "name": "Sparrow-Units.html",
+        "sha256": "14cac05d4fa58772d1d13fc53b342521e17e35c405d2c2b250d1438d42499292",
+        "tests": 1
+      }
+    ]
+  },
+  {
+    "name": "Kerbside Month",
+    "repo": "sabre-coder/ev-pass-check",
+    "tag": "kerbside-v1.0.0",
+    "published_at": "2026-12-17T08:46:30Z",
+    "description": "Free sample. A household workbook licence covers Charge Pass and Kerbside Month.",
+    "pricing": "licence",
+    "sats": 3800,
+    "eth": "0.00125",
+    "assets": [
+      {
+        "name": "Kerbside-Month.xlsx",
+        "sha256": "61dbcb0c3e5b147dff9829b9eb5aa4e6c12ae3eea6dcacc287f9ffebd0aa6db7",
+        "tests": 1
+      },
+      {
+        "name": "KERBSIDE-SHA256SUMS",
+        "sha256": "9c18f8e7016cc632b8b519c915230967318042ee1a18c31f0ace5ae2367c05f9",
+        "tests": 0
+      }
+    ]
+  },
+  {
+    "name": "Sats Progress",
+    "repo": "sabre-coder/bitcoin-receipt-log",
+    "tag": "progress-v1.0.0",
+    "published_at": "2026-12-17T09:04:45Z",
+    "description": "Free progress cards and badges with optional support.",
+    "pricing": "suggestion",
+    "sats": 2100,
+    "eth": "0.00070",
+    "assets": [
+      {
+        "name": "Sats-Progress.html",
+        "sha256": "71a3218f8813b3b96dc184b1e8ad4455991e0f6d8c8cfa585e5ed32e498b530a",
+        "tests": 1
+      },
+      {
+        "name": "SHA256SUMS",
+        "sha256": "56ca7d33495166db39eb668c8844b60879032714d112a92d5603d1db71fa2955",
+        "tests": 0
+      }
+    ]
+  },
+  {
+    "name": "Gig Sign",
+    "repo": "sabre-coder/counter-card",
+    "tag": "gig-v1.0.0",
+    "published_at": "2026-12-17T09:47:55Z",
+    "description": "Repeat one QR code for free. Two different destinations use the Counter Card licence.",
+    "pricing": "licence",
+    "sats": 4800,
+    "eth": "0.0016",
+    "assets": [
+      {
+        "name": "example.pdf",
+        "sha256": "ab16d075fa43293d08a2113ce6851664a4bcbbf2b85ba04508e8d897ede7636b",
+        "tests": 1
+      },
+      {
+        "name": "GIG-SHA256SUMS",
+        "sha256": "06c45caefce5b8b13e4efa7306d908a293ecb8b9f37665bebd18308d09ec7140",
+        "tests": 0
+      },
+      {
+        "name": "Gig-Sign.html",
+        "sha256": "b248f1d0fe2fc533e879c7f5101766d6f7938ded313482f2f4d99d6fc2ce76f9",
+        "tests": 1
+      }
+    ]
+  },
+  {
+    "name": "Fixture Sheet",
+    "repo": "sabre-coder/fixture-sheet",
+    "tag": "v1.0.0",
+    "published_at": "2026-12-17T10:21:00Z",
+    "description": "Single-city sheets free. One group licence for custom two-city exports.",
+    "pricing": "licence",
+    "sats": 4500,
+    "eth": "0.0015",
+    "assets": [
+      {
+        "name": "Fixture-Sheet.html",
+        "sha256": "db4a793b1fd6d8034ead35b4485768c338479007d0d19963228cc337465526cc",
+        "tests": 1
+      },
+      {
+        "name": "schedule.pdf",
+        "sha256": "9bd2a71a99c983b3930ddd8b8ab965344b06873a9be844982c50640683366cb8",
+        "tests": 1
+      },
+      {
+        "name": "SHA256SUMS",
+        "sha256": "9b4d44640aaf164f967d25d799e7cbd06369a711d8b198749b3bcf74c533dfb1",
+        "tests": 0
+      }
+    ]
+  }
+]

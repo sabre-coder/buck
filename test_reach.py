@@ -77,6 +77,32 @@ class CounterTests(unittest.TestCase):
             model['assets'][0]['download_count']=row['assets'][0]['requests']
             self.assertEqual(lib['checked'](item,model),row)
 
+    def test_additional_releases_stay_separate(self):
+        more=json.loads((ROOT/'more-catalog.json').read_text(encoding='utf8'))
+        saved=json.loads((ROOT/'more-snapshot.json').read_text(encoding='utf8'))
+        self.assertEqual(saved['errors'],[])
+        self.assertEqual(len(more),len(saved['releases']))
+        skills=json.loads((ROOT/'skill-catalog.json').read_text(encoding='utf8'))
+        urls=list(map(lib['github_url'],catalog+skills+more))
+        self.assertEqual(len(set(urls)),len(urls))
+        for product,row in zip(more,saved['releases']):
+            model=release(product)
+            totals={obj['name']:obj['requests'] for obj in row['assets']}
+            for asset in model['assets']:
+                asset['download_count']=totals[asset['name']]
+            self.assertEqual(lib['checked'](product,model),row)
+
+    def test_offline_chooses_one_series(self):
+        import subprocess
+        import sys
+        command=[sys.executable,'-IB',str(ROOT/'reach.py'),'--offline','--json']
+        for flags,name in [([],''),(['--skills'],'skill-'),(['--more'],'more-')]:
+            saved=json.loads((ROOT/(name+'snapshot.json')).read_text(encoding='utf8'))
+            self.assertEqual(json.loads(subprocess.check_output(command+flags)),saved)
+        bad=subprocess.run(command+['--more','--skills'],capture_output=True)
+        self.assertEqual(bad.returncode,2)
+        self.assertEqual(bad.stdout,b'')
+
     def test_saved_snapshot_matches_config(self):
         saved=json.loads((ROOT/'snapshot.json').read_text(encoding='utf8'))
         self.assertFalse(saved['errors'])

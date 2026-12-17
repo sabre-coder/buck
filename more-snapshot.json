@@ -1,0 +1,126 @@
+{
+  "checked_at": "2026-12-17T10:48:48Z",
+  "releases": [
+    {
+      "repo": "sabre-coder/bookplate",
+      "tag": "shelf-v1.0.0",
+      "assets": [
+        {
+          "name": "SHELF-SHA256SUMS",
+          "requests": 1,
+          "tests": 0,
+          "unexplained": 1
+        },
+        {
+          "name": "Year-on-the-Shelf.html",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1
+        }
+      ]
+    },
+    {
+      "repo": "sabre-coder/bitcoin-statement-kit",
+      "tag": "units-v1.0.0",
+      "assets": [
+        {
+          "name": "SHA256SUMS",
+          "requests": 1,
+          "tests": 0,
+          "unexplained": 1
+        },
+        {
+          "name": "Sparrow-Units.html",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1
+        }
+      ]
+    },
+    {
+      "repo": "sabre-coder/ev-pass-check",
+      "tag": "kerbside-v1.0.0",
+      "assets": [
+        {
+          "name": "Kerbside-Month.xlsx",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1
+        },
+        {
+          "name": "KERBSIDE-SHA256SUMS",
+          "requests": 1,
+          "tests": 0,
+          "unexplained": 1
+        }
+      ]
+    },
+    {
+      "repo": "sabre-coder/bitcoin-receipt-log",
+      "tag": "progress-v1.0.0",
+      "assets": [
+        {
+          "name": "Sats-Progress.html",
+          "requests": 3,
+          "tests": 1,
+          "unexplained": 2
+        },
+        {
+          "name": "SHA256SUMS",
+          "requests": 1,
+          "tests": 0,
+          "unexplained": 1
+        }
+      ]
+    },
+    {
+      "repo": "sabre-coder/counter-card",
+      "tag": "gig-v1.0.0",
+      "assets": [
+        {
+          "name": "example.pdf",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1
+        },
+        {
+          "name": "GIG-SHA256SUMS",
+          "requests": 1,
+          "tests": 0,
+          "unexplained": 1
+        },
+        {
+          "name": "Gig-Sign.html",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1
+        }
+      ]
+    },
+    {
+      "repo": "sabre-coder/fixture-sheet",
+      "tag": "v1.0.0",
+      "assets": [
+        {
+          "name": "Fixture-Sheet.html",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1
+        },
+        {
+          "name": "schedule.pdf",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1
+        },
+        {
+          "name": "SHA256SUMS",
+          "requests": 1,
+          "tests": 0,
+          "unexplained": 1
+        }
+      ]
+    }
+  ],
+  "errors": []
+}
