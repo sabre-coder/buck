@@ -113,5 +113,59 @@
         "tests": 0
       }
     ]
+  },
+  {
+    "name": "Lamp & Leaf",
+    "repo": "sabre-coder/lamp-and-leaf",
+    "tag": "v1.0.0",
+    "published_at": "2026-12-17T04:57:13Z",
+    "description": "Free ZenOS icon pack and three sleep screens. Personal licence to keep a custom name or inscription in Bookplate.",
+    "pricing": "licence",
+    "sats": 3000,
+    "eth": "0.001",
+    "assets": [
+      {
+        "name": "zen-lamp-and-leaf.zip",
+        "sha256": "813fefed9232724e7207503254db45d1464297f94ee3c03578f8ec5003114c90",
+        "tests": 1
+      },
+      {
+        "name": "Bookplate.html",
+        "sha256": "2a6e3f1388b2a81f5c9ffac5092741a66fa36ad1a6f434a7551f6bb0f1c82b7a",
+        "tests": 1
+      },
+      {
+        "name": "SHA256SUMS",
+        "sha256": "a3f010716b2ae2d8af85b9c5570fe17ea3c460d0163b133287ffa01638c06271",
+        "tests": 0
+      }
+    ]
+  },
+  {
+    "name": "Commit Letter",
+    "repo": "sabre-coder/commit-letter",
+    "tag": "v1.0.0",
+    "published_at": "2026-12-17T05:16:09Z",
+    "description": "Free Markdown client updates from reviewed local Git titles. One-time print licence per report author.",
+    "pricing": "licence",
+    "sats": 6400,
+    "eth": "0.0021",
+    "assets": [
+      {
+        "name": "Commit-Letter.html",
+        "sha256": "770bf6d6c1caee8cfd992c1c0a2548d3380109a02abfbc27f49786d9e1714068",
+        "tests": 1
+      },
+      {
+        "name": "example.pdf",
+        "sha256": "90cc430035e81bf362c3205dd2989030c13d16bca0ce5db471bdb7636de03f75",
+        "tests": 1
+      },
+      {
+        "name": "SHA256SUMS",
+        "sha256": "5a2451a4acad40d3f1f1e25292b17479a9186774f17d67f18c5708336af46121",
+        "tests": 0
+      }
+    ]
   }
 ]

@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-17T03:59:15Z",
+  "checked_at": "2026-12-17T05:27:57Z",
   "releases": [
     {
       "repo": "sabre-coder/buck-split-shop",
@@ -94,6 +94,54 @@
           "requests": 1,
           "tests": 0,
           "unexplained": 1
+        }
+      ]
+    },
+    {
+      "repo": "sabre-coder/lamp-and-leaf",
+      "tag": "v1.0.0",
+      "assets": [
+        {
+          "name": "zen-lamp-and-leaf.zip",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1
+        },
+        {
+          "name": "Bookplate.html",
+          "requests": 1,
+          "tests": 1,
+          "unexplained": 0
+        },
+        {
+          "name": "SHA256SUMS",
+          "requests": 0,
+          "tests": 0,
+          "unexplained": 0
+        }
+      ]
+    },
+    {
+      "repo": "sabre-coder/commit-letter",
+      "tag": "v1.0.0",
+      "assets": [
+        {
+          "name": "Commit-Letter.html",
+          "requests": 1,
+          "tests": 1,
+          "unexplained": 0
+        },
+        {
+          "name": "example.pdf",
+          "requests": 1,
+          "tests": 1,
+          "unexplained": 0
+        },
+        {
+          "name": "SHA256SUMS",
+          "requests": 0,
+          "tests": 0,
+          "unexplained": 0
         }
       ]
     }

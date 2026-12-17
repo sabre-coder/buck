@@ -1,0 +1,102 @@
+{
+  "checked_at": "2026-12-17T03:59:15Z",
+  "releases": [
+    {
+      "repo": "sabre-coder/buck-split-shop",
+      "tag": "v1.0.0",
+      "assets": [
+        {
+          "name": "Split-Shop.html",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1
+        },
+        {
+          "name": "SHA256SUMS",
+          "requests": 1,
+          "tests": 0,
+          "unexplained": 1
+        }
+      ]
+    },
+    {
+      "repo": "sabre-coder/agent-content-store",
+      "tag": "refund-check-v1",
+      "assets": [
+        {
+          "name": "refund-check-v1.zip",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1
+        }
+      ]
+    },
+    {
+      "repo": "sabre-coder/bitcoin-statement-kit",
+      "tag": "v1.0.0",
+      "assets": [
+        {
+          "name": "Bitcoin-Statement-Kit.html",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1
+        },
+        {
+          "name": "sample-statement.pdf",
+          "requests": 1,
+          "tests": 0,
+          "unexplained": 1
+        },
+        {
+          "name": "SHA256SUMS",
+          "requests": 1,
+          "tests": 0,
+          "unexplained": 1
+        }
+      ]
+    },
+    {
+      "repo": "sabre-coder/card-table-sounds",
+      "tag": "v1.0.0",
+      "assets": [
+        {
+          "name": "card-table-wav.zip",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1
+        },
+        {
+          "name": "Card-Table.html",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1
+        },
+        {
+          "name": "SHA256SUMS",
+          "requests": 1,
+          "tests": 0,
+          "unexplained": 1
+        }
+      ]
+    },
+    {
+      "repo": "sabre-coder/ev-pass-check",
+      "tag": "v1.0.0",
+      "assets": [
+        {
+          "name": "Charge-Pass.xlsx",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1
+        },
+        {
+          "name": "SHA256SUMS",
+          "requests": 1,
+          "tests": 0,
+          "unexplained": 1
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

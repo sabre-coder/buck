@@ -98,7 +98,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", action="store_true", help="Output plain JSON for reuse")
     parser.add_argument("--offline", action="store_true", help="Read the saved snapshot without network access")
-    parser.add_argument("--skills", action="store_true", help="Check the three skill ZIPs instead of the five main releases")
+    parser.add_argument("--skills", action="store_true", help="Check the skill ZIPs instead of the main releases")
     args = parser.parse_args()
     prefix = "skill-" if args.skills else ""
     if args.offline:

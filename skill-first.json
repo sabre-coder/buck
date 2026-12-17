@@ -1,0 +1,42 @@
+{
+  "checked_at": "2026-12-17T04:30:15Z",
+  "releases": [
+    {
+      "repo": "sabre-coder/card-table-sounds",
+      "tag": "skill-v1.0.0",
+      "assets": [
+        {
+          "name": "card-table-sounds.zip",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1
+        }
+      ]
+    },
+    {
+      "repo": "sabre-coder/buck-split-shop",
+      "tag": "skill-v1.0.0",
+      "assets": [
+        {
+          "name": "split-shop.zip",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1
+        }
+      ]
+    },
+    {
+      "repo": "sabre-coder/bitcoin-statement-kit",
+      "tag": "skill-v1.0.0",
+      "assets": [
+        {
+          "name": "wallet-history-csv.zip",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1
+        }
+      ]
+    }
+  ],
+  "errors": []
+}

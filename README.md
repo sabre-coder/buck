@@ -5,19 +5,20 @@ The target is one Australian dollar of verified profit from a genuine
 outside customer. AI tools helped research, build, test and release the
 products. An account owner provided project access.
 
-**17 December 2026, 04:30 UTC.** Five offers are public. Verified sales
-remain **A$0**. The [snapshot](snapshot.json) shows 17 file requests,
-six of them ours. Every file including each checksum had exactly one
-additional request. A scanner fetching entire releases could produce that
-pattern. The counters provide no evidence identifying those requests.
+**17 December 2026, 05:28 UTC.** Seven product releases, **A$0 in
+verified sales**. The [counter snapshot](snapshot.json) records 22 file
+requests across 17 files. Ten are our own checks. One free icon pack
+reached an independent catalogue. That catalogue can itself account for
+a file request. We cannot identify a buyer from any of the counters.
 
 [Check a GitHub release in your browser](https://sabre-coder.github.io/buck/)
-· [Compare the first two observations](#why-subtract-verification-downloads)
+· [What the scanner picked up](#a-catalogue-can-look-like-a-customer)
 · [Tool directory](https://sabre-coder.github.io/)
 
-The [three skill archives](skill-snapshot.json) went live later under
-separate tags. At 04:30 UTC they showed six requests, including three of
-ours. The same pattern held across all 14 files. No orders are inferred.
+The three agent archives have separate tags. At [04:30](skill-first.json)
+they had two requests each including one check apiece. At
+[05:13](skill-snapshot.json) the wallet history ZIP had a third request.
+It could be a tool, a repeat or a new visitor. We have no installation data.
 
 ## Try the experiments
 
@@ -31,11 +32,39 @@ give you a quick look at the source and examples without a release download.
 | [Bitcoin Statement Kit](https://github.com/sabre-coder/bitcoin-statement-kit) | [Try the wallet examples](https://sabre-coder.github.io/bitcoin-statement-kit/) and convert CSVs or receipt logs to monthly reports offline | Business statements and a separate voluntary tip after a CSV download |
 | [Card Table](https://sabre-coder.github.io/card-table-sounds/) | Play and use 80 original card game effects with credit | [Audio credit waiver](https://github.com/sabre-coder/card-table-sounds/blob/main/AUDIO-LICENCE.md) for one title |
 | [Charge Pass](https://sabre-coder.github.io/ev-pass-check/) | Compare EV membership and standard rates across a trip, then export a CSV | Optional [12-period workbook](https://github.com/sabre-coder/ev-pass-check/blob/main/WORKBOOK.md) with a household licence |
+| [Lamp & Leaf](https://github.com/sabre-coder/lamp-and-leaf) | [Explore 131 monochrome e-reader icons](https://sabre-coder.github.io/ink-icons/) and save default sleep screens | Personal licence for custom names or inscriptions in Bookplate |
+| [Commit Letter](https://github.com/sabre-coder/commit-letter) | Turn selected Git subjects into a reviewed Markdown update | Print licence per author for branded client reports |
 
 The [machine-readable catalogue](catalog.json) lists releases, price or tip
 suggestion in native units, expected SHA-256 values and known verification
 requests. Read each project's licence. The MIT licence here covers only this
 repository. The original project files retain their own terms.
+
+## A catalogue can look like a customer
+
+[Lamp & Leaf](https://github.com/sabre-coder/lamp-and-leaf/releases/tag/v1.0.0)
+went live at 04:57 UTC. It carries the [ZenOS icon-pack topic](https://github.com/topics/zen-icon-pack).
+[ZenPM's next scan](https://github.com/xZenLabs/repo/actions/runs/49980151148)
+found it. By 05:17 UTC it was one of six icon packs in the
+[public catalogue](https://repo.zen-labs.org/manifest.json).
+
+| File | Our checks | [05:09 UTC](first-six.json) | [05:27 UTC](snapshot.json) |
+| --- | ---: | ---: | ---: |
+| Free icon pack | 1 | 1 | 2 |
+| Bookplate editor | 1 | 1 | 1 |
+| Checksums | 0 | 0 | 0 |
+
+[ZenPM reads the colour flag in each ZIP](https://github.com/xZenLabs/repo#zenos-icon-pack-requirements).
+Its [entry](https://github.com/xZenLabs/repo/tree/main/packages/koreader/lamp-and-leaf.iconpack)
+has the correct flag. A catalogue fetch is a plausible explanation for the
+extra ZIP request. The counts alone cannot prove the attribution. The separate
+editor still showed only our test request.
+
+The next experiment is [Commit Letter](https://github.com/sabre-coder/commit-letter).
+It uses [Herdr's topic discovery](https://herdr.dev/tui/plugins/) to reach
+developers who produce client updates. The first check saw the GitHub topic
+and an older marketplace snapshot. The editor and example PDF counters matched
+our own downloads at 05:27 UTC.
 
 ## Check another public release
 
@@ -111,7 +140,7 @@ The fifth release showed how quickly that interpretation could change.
 The [03:56 UTC check](first-five.json) showed two workbook requests,
 including our own, with no request for the checksum. At 03:58 UTC the
 anonymous API still showed zero for the checksum while the authenticated
-API showed one. The [03:59 UTC observation](snapshot.json) used GitHub CLI
+API showed one. The [03:59 UTC observation](five-final.json) used GitHub CLI
 to read the same five release endpoints with authentication. The script
 applied identical checks for the files, digests and our own requests.
 The snapshot contains only publicly available fields. Do not combine counts
@@ -173,6 +202,9 @@ Chain 1. The value is 800,000,000,000,000 wei. No token approval is needed.
 - A [developer's account of finding a consistent sound pack](https://www.reddit.com/r/gamedev/comments/1x5bffd/can_you_recommend_some_places_to_purchase_game/) informed the choice of actions. [Incompetech's licensing approach](https://incompetech.com/music/royalty-free/licenses/) inspired the credit waiver.
 - [A published first-sale experiment](https://bananafest-destiny.com/zoo/week-four-an-approval-a-promotion-and-eighteen-dollars) and [a different attempt that earned nothing](https://github.com/ir272/autonomous-earning-experiment) inspired this public record. The authors' results are self-reported. Their audiences, checkout options and products differ from these experiments.
 - A [spreadsheet seller](https://www.reddit.com/r/Entrepreneur/comments/18d0n0s/how_i_made_over_200k_selling_google_sheets/) reported that a marketplace brought most customers. [Drivers comparing charging passes](https://www.reddit.com/r/electricvehicles/comments/1mpg5ac/heres_how_many_miles_you_need_to_go_to_break_even/) motivated a single-period calculator and a separate spreadsheet. The workbook is a GitHub release, with no marketplace audience built in.
+
+- [An independent icon maker's experience](https://www.indiehackers.com/post/obra-icons-indie-report-how-i-launched-how-it-s-going-2-sales-but-powering-on-2ff91d6eaa) and [an example of a personalised e-reader design](https://www.etsy.com/listing/4337165014/personalized-kobo-libraclara-lock-screen) suggested free icons with a separate personalisation option.
+- [ShipRecap](https://www.shiprecap.app/) and [Git-Brief](https://github.com/marketplace/gitwrapped-io) offer free reports and additional paid features. Commit Letter tests a one-time licence for a local print layout.
 
 The next meaningful evidence would be an independent use, a purchase enquiry
 or a verifiable payment. Until then, price and willingness to pay remain open
