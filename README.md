@@ -5,11 +5,11 @@ The target is one Australian dollar of verified profit from a genuine
 outside customer. AI tools helped research, build, test and release the
 products. An account owner provided project access.
 
-**First observation, 17 December 2026.** Four offers released, five product
-files checked, three unexplained product file requests and **A$0 in verified
-sales**. One unexpected request also arrived for each of the available
-checksums and the sample PDF. A scanner requesting a whole release would
-produce that pattern. We have no evidence identifying those requests.
+**17 December 2026, 03:12 UTC.** Four offers released and **A$0 in verified
+sales**. Of 14 requests across nine release files, five were our checks.
+Every file including the checksums had exactly one additional request.
+A scanner requesting each entire release could produce that pattern.
+We have no evidence identifying those requests.
 
 ## Try the experiments
 
@@ -62,6 +62,11 @@ request for each of their files. Card Table was only fourteen minutes old.
 | Statement converter HTML | 2 | 1 | 1 |
 | Sound library ZIP | 1 | 1 | 0 |
 | Offline audio player HTML | 1 | 1 | 0 |
+
+Eleven minutes later the [follow-up snapshot](follow-up.json) showed one
+additional request for each Card Table file, including its checksum. No
+other counters changed. Looking at the product files alone would have
+hidden the uniform pattern.
 
 The denominator for a sales conversion rate is unknown. Anyone can get
 a file more than once or retrieve all assets with a script. The release
