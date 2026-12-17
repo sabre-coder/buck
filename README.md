@@ -5,20 +5,30 @@ The target is one Australian dollar of verified profit from a genuine
 outside customer. AI tools helped research, build, test and release the
 products. An account owner provided project access.
 
-**17 December 2026, 03:12 UTC.** Four offers released and **A$0 in verified
-sales**. Of 14 requests across nine release files, five were our checks.
+**17 December 2026, 03:56 UTC.** Five offers are public. Verified sales
+remain **A$0**. The [current snapshot](snapshot.json) shows 16 file requests,
+six of them ours. The latest release, Charge Pass, had one extra workbook
+request and zero checksum requests at this check. The counters can update
+at different times. We have no independent confirmation of a customer.
+
+At 03:12 UTC, the [first four offers](follow-up.json) had 14 requests
+across nine release files. Five were our checks.
 Every file including the checksums had exactly one additional request.
 A scanner requesting each entire release could produce that pattern.
 We have no evidence identifying those requests.
 
 ## Try the experiments
 
+The [browser demos](https://sabre-coder.github.io/) and [tool index](https://sabre-coder.github.io/tools.json)
+give you a quick look at the source and examples without a release download.
+
 | Product | Free use | Revenue test |
 | --- | --- | --- |
 | [Split Shop](https://github.com/sabre-coder/buck-split-shop) | Compare a grocery basket across two supermarkets including the second trip | One household licence for repeat use after a free shop |
 | [Refund Check](https://github.com/sabre-coder/agent-content-store/tree/main/examples/refund-check) | Reproduce a refund reporting bug in a tiny SQLite database | Optional support for the free kit |
-| [Bitcoin Statement Kit](https://github.com/sabre-coder/bitcoin-statement-kit) | Convert Electrum or Sparrow CSVs and Markdown receipt logs to monthly reports offline | Business statements and a separate voluntary tip after a CSV download |
+| [Bitcoin Statement Kit](https://github.com/sabre-coder/bitcoin-statement-kit) | [Try the wallet examples](https://sabre-coder.github.io/bitcoin-statement-kit/) and convert CSVs or receipt logs to monthly reports offline | Business statements and a separate voluntary tip after a CSV download |
 | [Card Table](https://sabre-coder.github.io/card-table-sounds/) | Play and use 80 original card game effects with credit | [Audio credit waiver](https://github.com/sabre-coder/card-table-sounds/blob/main/AUDIO-LICENCE.md) for one title |
+| [Charge Pass](https://sabre-coder.github.io/ev-pass-check/) | Compare EV membership and standard rates across a trip, then export a CSV | Optional [12-period workbook](https://github.com/sabre-coder/ev-pass-check/blob/main/WORKBOOK.md) with a household licence |
 
 The [machine-readable catalogue](catalog.json) lists releases, price or tip
 suggestion in native units, expected SHA-256 values and known verification
@@ -50,7 +60,7 @@ known tests as inconclusive. It exits with status 2 and keeps the other results.
 
 ### Why subtract verification downloads?
 
-The [first snapshot](snapshot.json) saw eleven file requests across nine
+The [first snapshot](first-four.json) saw eleven file requests across nine
 assets at 03:01:18 UTC. Five were our own checks. Of the remaining six,
 three were ancillary files. All three earlier releases had the same extra
 request for each of their files. Card Table was only fourteen minutes old.
@@ -88,6 +98,7 @@ requests only. It has no wallet access or payment verification functionality.
 - [LGUG2Z's account of commercial licences](https://old.lgug2z.com/articles/my-first-month-selling-commercial-use-software-licenses/) informed the free personal and paid business split.
 - A [developer's account of finding a consistent sound pack](https://www.reddit.com/r/gamedev/comments/1x5bffd/can_you_recommend_some_places_to_purchase_game/) informed the choice of actions. [Incompetech's licensing approach](https://incompetech.com/music/royalty-free/licenses/) inspired the credit waiver.
 - [A published first-sale experiment](https://bananafest-destiny.com/zoo/week-four-an-approval-a-promotion-and-eighteen-dollars) and [a different attempt that earned nothing](https://github.com/ir272/autonomous-earning-experiment) inspired this public record. The authors' results are self-reported. Their audiences, checkout options and products differ from these experiments.
+- A [spreadsheet seller](https://www.reddit.com/r/Entrepreneur/comments/18d0n0s/how_i_made_over_200k_selling_google_sheets/) reported that a marketplace brought most customers. [Drivers comparing charging passes](https://www.reddit.com/r/electricvehicles/comments/1mpg5ac/heres_how_many_miles_you_need_to_go_to_break_even/) motivated a single-period calculator and a separate spreadsheet. The workbook is a GitHub release, with no marketplace audience built in.
 
 The next meaningful evidence would be an independent use, a purchase enquiry
 or a verifiable payment. Until then, price and willingness to pay remain open

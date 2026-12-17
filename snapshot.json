@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-17T03:01:18Z",
+  "checked_at": "2026-12-17T03:56:58Z",
   "releases": [
     {
       "repo": "sabre-coder/buck-split-shop",
@@ -61,15 +61,33 @@
       "assets": [
         {
           "name": "card-table-wav.zip",
-          "requests": 1,
+          "requests": 2,
           "tests": 1,
-          "unexplained": 0
+          "unexplained": 1
         },
         {
           "name": "Card-Table.html",
-          "requests": 1,
+          "requests": 2,
           "tests": 1,
-          "unexplained": 0
+          "unexplained": 1
+        },
+        {
+          "name": "SHA256SUMS",
+          "requests": 1,
+          "tests": 0,
+          "unexplained": 1
+        }
+      ]
+    },
+    {
+      "repo": "sabre-coder/ev-pass-check",
+      "tag": "v1.0.0",
+      "assets": [
+        {
+          "name": "Charge-Pass.xlsx",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1
         },
         {
           "name": "SHA256SUMS",

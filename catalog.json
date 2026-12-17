@@ -91,5 +91,27 @@
         "tests": 0
       }
     ]
+  },
+  {
+    "name": "Charge Pass",
+    "repo": "sabre-coder/ev-pass-check",
+    "tag": "v1.0.0",
+    "published_at": "2026-12-17T03:42:43Z",
+    "description": "Open-source EV charging pass calculator with a separate household workbook covering 12 billing periods.",
+    "pricing": "licence",
+    "sats": 3800,
+    "eth": "0.00125",
+    "assets": [
+      {
+        "name": "Charge-Pass.xlsx",
+        "sha256": "4291e78fc7da2a87b0f6f5b7af91260454ceddef243d559f1acbb1b7c03ac102",
+        "tests": 1
+      },
+      {
+        "name": "SHA256SUMS",
+        "sha256": "6745528315e5f1521c8534fb9b2745922db05de101d32a934ea96b457abb7f19",
+        "tests": 0
+      }
+    ]
   }
 ]
