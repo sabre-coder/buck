@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-17T03:56:58Z",
+  "checked_at": "2026-12-17T03:59:15Z",
   "releases": [
     {
       "repo": "sabre-coder/buck-split-shop",
@@ -91,9 +91,9 @@
         },
         {
           "name": "SHA256SUMS",
-          "requests": 0,
+          "requests": 1,
           "tests": 0,
-          "unexplained": 0
+          "unexplained": 1
         }
       ]
     }

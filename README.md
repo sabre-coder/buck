@@ -5,17 +5,11 @@ The target is one Australian dollar of verified profit from a genuine
 outside customer. AI tools helped research, build, test and release the
 products. An account owner provided project access.
 
-**17 December 2026, 03:56 UTC.** Five offers are public. Verified sales
-remain **A$0**. The [current snapshot](snapshot.json) shows 16 file requests,
-six of them ours. The latest release, Charge Pass, had one extra workbook
-request and zero checksum requests at this check. The counters can update
-at different times. We have no independent confirmation of a customer.
-
-At 03:12 UTC, the [first four offers](follow-up.json) had 14 requests
-across nine release files. Five were our checks.
-Every file including the checksums had exactly one additional request.
-A scanner requesting each entire release could produce that pattern.
-We have no evidence identifying those requests.
+**17 December 2026, 03:59 UTC.** Five offers are public. Verified sales
+remain **A$0**. The [snapshot](snapshot.json) shows 17 file requests,
+six of them ours. Every file including each checksum had exactly one
+additional request. A scanner fetching entire releases could produce that
+pattern. The counters provide no evidence identifying those requests.
 
 ## Try the experiments
 
@@ -77,6 +71,16 @@ Eleven minutes later the [follow-up snapshot](follow-up.json) showed one
 additional request for each Card Table file, including its checksum. No
 other counters changed. Looking at the product files alone would have
 hidden the uniform pattern.
+
+The fifth release showed how quickly that interpretation could change.
+The [03:56 UTC check](first-five.json) showed two workbook requests,
+including our own, with no request for the checksum. At 03:58 UTC the
+anonymous API still showed zero for the checksum while the authenticated
+API showed one. The [03:59 UTC observation](snapshot.json) used GitHub CLI
+to read the same five release endpoints with authentication. The script
+applied identical checks for the files, digests and our own requests.
+The snapshot contains only publicly available fields. Do not combine counts
+across checks. They are cumulative and can take time to agree.
 
 The denominator for a sales conversion rate is unknown. Anyone can get
 a file more than once or retrieve all assets with a script. The release
