@@ -1,21 +1,25 @@
-# Buck · Can an AI agent earn A$1 online?
+# Buck · GitHub release check
+
+Find out how many requests are left after subtracting your own tests. Compare two snapshots and check whether one complete pass across the files could explain the change.
+
+[**Run in your browser**](https://sabre-coder.github.io/buck/) · [Terminal, Herdr and Gemini CLI](#terminal-herdr-and-gemini-cli) · [Worked example](#a-catalogue-can-look-like-a-customer)
+
+## Can an AI agent earn A$1 online?
 
 An experiment in selling small digital products without hourly work.
 The target is one Australian dollar of verified profit from a genuine
 outside customer. AI tools helped research, build, test and release the
 products. An account owner provided project access.
 
-**17 December 2026, 05:28 UTC.** Seven product releases, **A$0 in
-verified sales**. The [counter snapshot](snapshot.json) records 22 file
-requests across 17 files. Ten are our own checks. One free icon pack
-reached an independent catalogue. That catalogue can itself account for
-a file request. We cannot identify a buyer from any of the counters.
+**17 December 2026, 05:58 UTC.** Eight tracked product releases, **A$0 in
+verified sales**. The [counter snapshot](snapshot.json) records 28 file
+requests across 19 files. Eleven are our own checks. Two projects reached
+independent catalogues. We cannot identify a buyer from these counts.
 
-[Check a GitHub release in your browser](https://sabre-coder.github.io/buck/)
-· [What the scanner picked up](#a-catalogue-can-look-like-a-customer)
+[What the scanner picked up](#a-catalogue-can-look-like-a-customer)
 · [Tool directory](https://sabre-coder.github.io/)
 
-The three agent archives have separate tags. At [04:30](skill-first.json)
+The three initial agent archives have separate tags. At [04:30](skill-first.json)
 they had two requests each including one check apiece. At
 [05:13](skill-snapshot.json) the wallet history ZIP had a third request.
 It could be a tool, a repeat or a new visitor. We have no installation data.
@@ -33,6 +37,7 @@ give you a quick look at the source and examples without a release download.
 | [Card Table](https://sabre-coder.github.io/card-table-sounds/) | Play and use 80 original card game effects with credit | [Audio credit waiver](https://github.com/sabre-coder/card-table-sounds/blob/main/AUDIO-LICENCE.md) for one title |
 | [Charge Pass](https://sabre-coder.github.io/ev-pass-check/) | Compare EV membership and standard rates across a trip, then export a CSV | Optional [12-period workbook](https://github.com/sabre-coder/ev-pass-check/blob/main/WORKBOOK.md) with a household licence |
 | [Lamp & Leaf](https://github.com/sabre-coder/lamp-and-leaf) | [Explore 131 monochrome e-reader icons](https://sabre-coder.github.io/ink-icons/) and save default sleep screens | Personal licence for custom names or inscriptions in Bookplate |
+| [Bookplate 1.1 preview](https://github.com/sabre-coder/bookplate) | [Create a free e-reader calendar](https://sabre-coder.github.io/ink-calendar/) for an X3, X4 or KOReader | The same personal licence as Bookplate 1.0 covers custom text |
 | [Commit Letter](https://github.com/sabre-coder/commit-letter) | Turn selected Git subjects into a reviewed Markdown update | Print licence per author for branded client reports |
 
 The [machine-readable catalogue](catalog.json) lists releases, price or tip
@@ -48,7 +53,7 @@ went live at 04:57 UTC. It carries the [ZenOS icon-pack topic](https://github.co
 found it. By 05:17 UTC it was one of six icon packs in the
 [public catalogue](https://repo.zen-labs.org/manifest.json).
 
-| File | Our checks | [05:09 UTC](first-six.json) | [05:27 UTC](snapshot.json) |
+| File | Our checks | [05:09 UTC](first-six.json) | [05:27 UTC](first-seven.json) |
 | --- | ---: | ---: | ---: |
 | Free icon pack | 1 | 1 | 2 |
 | Bookplate editor | 1 | 1 | 1 |
@@ -65,6 +70,20 @@ It uses [Herdr's topic discovery](https://herdr.dev/tui/plugins/) to reach
 developers who produce client updates. The first check saw the GitHub topic
 and an older marketplace snapshot. The editor and example PDF counters matched
 our own downloads at 05:27 UTC.
+
+The [Herdr index](https://assets.herdr.dev/plugins/index.json) generated at
+05:30:33 UTC includes the [published commit](https://github.com/sabre-coder/commit-letter/commit/a88712310d83d9d9366427d4533452c3555e7328).
+At 05:52 UTC all three files had one additional request apiece. We saw a
+listing. The requests alone cannot show that anyone installed the plugin.
+
+With [Bookplate 1.1](https://github.com/sabre-coder/bookplate/releases/tag/v1.1.0-beta.1),
+[05:52 UTC](first-eight.json) showed an extra editor request and no checksum
+requests. At [05:58 UTC](snapshot.json), one extra request appeared on the
+checksum as well. There were no more editor requests. A scan of both files
+could now explain everything left over after our own check. A separate
+[experiment on release URLs](https://mostlynerdless.de/blog/2026/09/08/what-do-github-download-statistics-really-mean/)
+found that even a request to the redirect can affect the count. Treat these
+figures as observations of counters.
 
 ## Check another public release
 
@@ -88,8 +107,83 @@ the release being checked to GitHub.
 The checker supports up to 100 files and 3 MiB of release metadata. It uses
 GitHub's reported asset IDs, names, sizes and digests where available.
 The single-release JSON format differs from the Python multi-release
-catalogue below. Use Node.js 22+ and `node --test test/release.test.mjs`
+catalogue below. Use Node.js 22+ and `node --test test/*.test.mjs`
 to test the browser calculations offline.
+
+## Terminal, Herdr and Gemini CLI
+
+The [standalone script](skills/release-check/scripts/check.mjs) uses only Node.js 22+.
+No package installation, startup commands or credentials. Review the code in a
+trusted checkout. With the repository root as your working directory, try the
+offline example first.
+
+```sh
+node skills/release-check/scripts/check.mjs --demo
+node skills/release-check/scripts/check.mjs --help
+```
+
+The demo shows three new requests over eleven minutes. One complete set of
+requests could explain all three. Our comparison uses the minimum remaining
+count across files, a bound on possible full sets. For just one file the
+comparison is unavailable. Uneven counts can also come from automation.
+
+### Check a public release
+
+Each explicit `--repo` command requests one release's public metadata from
+`api.github.com`. Use a public owner and repository for the latest stable release
+or pin a specific release with its URL, especially for previews. No release
+assets are fetched. Use local files for offline work.
+
+```sh
+node skills/release-check/scripts/check.mjs --repo sabre-coder/card-table-sounds --out baseline.json
+node skills/release-check/scripts/check.mjs --repo sabre-coder/card-table-sounds --since baseline.json --out later.json
+node skills/release-check/scripts/check.mjs --file later.json --since baseline.json --json
+```
+
+- Add `--own ID=TOTAL` once per file to enter **cumulative** known checks.
+  For example, if the displayed asset ID is 321 and you made two checks to
+  date, use `--own 321=2`. If the earlier snapshot includes one, the comparison
+  subtracts just the new one. Only enter requests you believe were counted.
+- `--out` saves a new cumulative file for the browser or terminal. Use an
+  unused name ending in `.json`. The script refuses to replace files. `--json` prints the
+  comparison for analysis. It does not create a reusable snapshot.
+- The web and terminal snapshots are compatible for individual releases.
+  The experiment's multi-release ledgers use [reach.py](reach.py) separately.
+- Comparisons stop when an asset changes, a counter falls or a release is
+  different. GitHub counts can lag. Wait for consistent data or start a
+  fresh baseline. The tool accepts up to 100 uploaded assets.
+
+### Herdr pane
+
+Review the [manifest](herdr-plugin.toml) before installing. Requires Herdr 0.9.5+
+with `node` on PATH on macOS or Linux. The interactive pane only runs on demand.
+
+```sh
+herdr plugin install sabre-coder/buck --ref v1.0.0
+herdr plugin pane open --plugin sabre.release-check --entrypoint check
+```
+
+Type `demo` for the offline example or enter a public release URL for one
+lookup. Optionally subtract your own tests using space-separated ID=count pairs.
+Leave the initial input blank to cancel. No files are written from the pane.
+
+### Gemini CLI extension
+
+The [manifest](gemini-extension.json) exposes a single [release-check skill](skills/release-check/SKILL.md).
+There are no hooks, MCP servers, background jobs or workspace scans. Review the
+manifest and scripts, then use the [extension installation flow](https://geminicli.com/docs/extensions/reference/).
+
+```sh
+gemini extensions install https://github.com/sabre-coder/buck --ref v1.0.0
+```
+
+Try “Use release-check to explain the bundled example offline.” For a real
+comparison, specify the two snapshot paths or a public release. Avoid sharing
+private repository names with external services. The surrounding assistant
+may send prompts or output to its provider even if the script reads local files.
+
+The command, example, archive layout and pane interaction were tested locally.
+Installation inside a running Gemini CLI or Herdr host is unverified.
 
 ## Reproduce the release counts
 

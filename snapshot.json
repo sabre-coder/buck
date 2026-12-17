@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-17T05:27:57Z",
+  "checked_at": "2026-12-17T05:58:01Z",
   "releases": [
     {
       "repo": "sabre-coder/buck-split-shop",
@@ -127,21 +127,39 @@
       "assets": [
         {
           "name": "Commit-Letter.html",
-          "requests": 1,
+          "requests": 2,
           "tests": 1,
-          "unexplained": 0
+          "unexplained": 1
         },
         {
           "name": "example.pdf",
-          "requests": 1,
+          "requests": 2,
           "tests": 1,
-          "unexplained": 0
+          "unexplained": 1
         },
         {
           "name": "SHA256SUMS",
-          "requests": 0,
+          "requests": 1,
           "tests": 0,
-          "unexplained": 0
+          "unexplained": 1
+        }
+      ]
+    },
+    {
+      "repo": "sabre-coder/bookplate",
+      "tag": "v1.1.0-beta.1",
+      "assets": [
+        {
+          "name": "Bookplate.html",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1
+        },
+        {
+          "name": "SHA256SUMS",
+          "requests": 1,
+          "tests": 0,
+          "unexplained": 1
         }
       ]
     }

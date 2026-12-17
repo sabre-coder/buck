@@ -167,5 +167,27 @@
         "tests": 0
       }
     ]
+  },
+  {
+    "name": "Bookplate calendar preview",
+    "repo": "sabre-coder/bookplate",
+    "tag": "v1.1.0-beta.1",
+    "published_at": "2026-12-17T05:41:09Z",
+    "description": "Free static e-reader calendars. The same personal licence as Bookplate 1.0 covers personalised PNG and BMP exports.",
+    "pricing": "licence",
+    "sats": 3000,
+    "eth": "0.001",
+    "assets": [
+      {
+        "name": "Bookplate.html",
+        "sha256": "d40e75221b38923487b7f860c0d97737c221e38beaf9e34d5a43cecb01fe0695",
+        "tests": 1
+      },
+      {
+        "name": "SHA256SUMS",
+        "sha256": "e41c6adb6852e558d8094d52f8c0e0f731473065c1cabd49836988409fb5dc9c",
+        "tests": 0
+      }
+    ]
   }
 ]

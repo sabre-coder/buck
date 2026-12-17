@@ -1,0 +1,5 @@
+{
+  "name": "buck",
+  "version": "1.0.0",
+  "description": "Check public GitHub release counters, compare saved snapshots and test whether complete scans could explain apparent downloads. Includes an offline demo."
+}

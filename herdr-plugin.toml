@@ -1,0 +1,12 @@
+id = "sabre.release-check"
+name = "GitHub Release Check"
+version = "1.0.0"
+min_herdr_version = "0.9.5"
+description = "Compare GitHub asset counters with your own downloads. Check a public release or try the offline example."
+platforms = ["linux", "macos"]
+
+[[panes]]
+id = "check"
+title = "Check a public release"
+placement = "overlay"
+command = ["node", "skills/release-check/scripts/check.mjs", "--pane"]
