@@ -1,0 +1,81 @@
+import json
+from pathlib import Path
+import runpy
+import unittest
+
+ROOT=Path(__file__).resolve().parent
+lib=runpy.run_path(str(ROOT/'reach.py'))
+catalog=json.loads((ROOT/'catalog.json').read_text(encoding='utf8'))
+
+
+def release(item):
+    return dict(tag_name=item['tag'],draft=False,published_at=item['published_at'],assets=[
+        dict(name=f['name'],digest='sha256:'+f['sha256'],state='uploaded',download_count=f['tests']+2)
+        for f in item['assets']])
+
+
+class CounterTests(unittest.TestCase):
+    def test_native_metadata_only(self):
+        for item in catalog:
+            url=lib['github_url'](item)
+            self.assertTrue(url.startswith('https://api.github.com/repos/sabre-coder/'))
+            self.assertIn('/releases/tags/',url)
+            self.assertNotIn('/download/',url)
+        for repo in ('example.net','a/b/c','../secret','user/..','/name','user@github.com/anything'):
+            with self.assertRaises(ValueError):
+                lib['github_url'](dict(repo=repo,tag='v1'))
+        self.assertTrue(lib['github_url'](dict(repo='user/name',tag='v1/build')).endswith('v1%2Fbuild'))
+
+    def test_excludes_tests(self):
+        data=lib['observe'](catalog,release)
+        self.assertEqual(data['errors'],[])
+        self.assertEqual(len(data['releases']),len(catalog))
+        for item in data['releases']:
+            for row in item['assets']:
+                self.assertEqual(row['unexplained'],2)
+        self.assertIn('No sales are inferred',lib['table'](data))
+
+    def test_counter_and_digest_checks(self):
+        first=catalog[0]
+        for patch in [{'download_count':0},{'download_count':False},{'download_count':1.5},
+                      {'state':'open'},{'digest':'sha256:'+'a'*64}]:
+            actual=release(first)
+            actual['assets'][0].update(patch)
+            with self.assertRaises(ValueError):lib['checked'](first,actual)
+
+    def test_missing_or_duplicated_asset(self):
+        item=catalog[0]
+        data=release(item)
+        data['assets'].append(data['assets'][0])
+        with self.assertRaises(ValueError):lib['checked'](item,data)
+        data['assets']=[]
+        with self.assertRaises(ValueError):lib['checked'](item,data)
+
+    def test_unexpected_release(self):
+        for change in [dict(published_at='invalid'),dict(draft=True),dict(tag_name='other')]:
+            with self.assertRaises(ValueError):
+                lib['checked'](catalog[0],{**release(catalog[0]),**change})
+
+    def test_error_is_not_a_zero(self):
+        def read(item):
+            if item is catalog[1]:raise TimeoutError('timed out')
+            return release(item)
+        seen=lib['observe'](catalog,read)
+        self.assertEqual(len(seen['errors']),1)
+        self.assertIn('Inconclusive',lib['table'](seen))
+        self.assertNotIn(catalog[1]['repo'],[row['repo'] for row in seen['releases']])
+
+    def test_saved_snapshot_matches_config(self):
+        saved=json.loads((ROOT/'snapshot.json').read_text(encoding='utf8'))
+        self.assertFalse(saved['errors'])
+        self.assertEqual([x['repo'] for x in catalog],[x['repo'] for x in saved['releases']])
+        for item,observed in zip(catalog,saved['releases']):
+            self.assertEqual([a['name'] for a in observed['assets']],[a['name'] for a in item['assets']])
+            for actual,spec in zip(observed['assets'],item['assets']):
+                self.assertEqual(actual['tests'],spec['tests'])
+                self.assertEqual(actual['unexplained'],actual['requests']-spec['tests'])
+                self.assertGreaterEqual(actual['unexplained'],0)
+
+
+if __name__=='__main__':
+    unittest.main()

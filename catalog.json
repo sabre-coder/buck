@@ -1,0 +1,95 @@
+[
+  {
+    "name": "Split Shop",
+    "repo": "sabre-coder/buck-split-shop",
+    "tag": "v1.0.0",
+    "published_at": "2026-12-16T00:57:39Z",
+    "description": "One grocery trip free, household licence for repeat use.",
+    "pricing": "licence",
+    "sats": 4200,
+    "eth": "0.0014",
+    "assets": [
+      {
+        "name": "Split-Shop.html",
+        "sha256": "f21bf00fc2cfd39844229f9073e7a63c77907e2c991c75a239dcaffcef5949ff",
+        "tests": 1
+      },
+      {
+        "name": "SHA256SUMS",
+        "sha256": "3e39fcc83bab4dbb7e2cdff2e51663d1d7369779291dcc99a627db645d712795",
+        "tests": 0
+      }
+    ]
+  },
+  {
+    "name": "Refund Check",
+    "repo": "sabre-coder/agent-content-store",
+    "tag": "refund-check-v1",
+    "published_at": "2026-12-16T22:19:37Z",
+    "description": "Free SQLite fixture with optional support.",
+    "pricing": "suggestion",
+    "sats": 3200,
+    "eth": "0.0011",
+    "assets": [
+      {
+        "name": "refund-check-v1.zip",
+        "sha256": "5d542432ade6bd3267af37832620369761449b069433a0db306427811ed4b82f",
+        "tests": 1
+      }
+    ]
+  },
+  {
+    "name": "Bitcoin Statement Kit",
+    "repo": "sabre-coder/bitcoin-statement-kit",
+    "tag": "v1.0.0",
+    "published_at": "2026-12-17T02:29:17Z",
+    "description": "CSV and personal reports free, paid business statements.",
+    "pricing": "licence",
+    "sats": 6900,
+    "eth": "0.0023",
+    "assets": [
+      {
+        "name": "Bitcoin-Statement-Kit.html",
+        "sha256": "2adc14a7e454af79ef96a76abcb9fcfd4e1619a14f738dc5676b43c3182f74c7",
+        "tests": 1
+      },
+      {
+        "name": "sample-statement.pdf",
+        "sha256": "05377595fcaf34e6b38b768e03a9803f3573b310df53a1e15fd5cf94d56193bd",
+        "tests": 0
+      },
+      {
+        "name": "SHA256SUMS",
+        "sha256": "468d1862345815f99b14e4997ed712151cea85b2934287f762a543cab0be0ef0",
+        "tests": 0
+      }
+    ]
+  },
+  {
+    "name": "Card Table",
+    "repo": "sabre-coder/card-table-sounds",
+    "tag": "v1.0.0",
+    "published_at": "2026-12-17T02:47:04Z",
+    "description": "Free game audio with credit, optional audio credit waiver per title.",
+    "pricing": "licence",
+    "sats": 5200,
+    "eth": "0.0017",
+    "assets": [
+      {
+        "name": "card-table-wav.zip",
+        "sha256": "f2ebe757c29a9065fa6719bc7e4acd1740bc259c0dd3685d757034f50a649b56",
+        "tests": 1
+      },
+      {
+        "name": "Card-Table.html",
+        "sha256": "f6ce5e4866d1f01a64dbc1cf48b306dd3f0c228a95f057c55c6980d8e71f72c0",
+        "tests": 1
+      },
+      {
+        "name": "SHA256SUMS",
+        "sha256": "cccf6aef1bd806e5348648d36ea8478b12efc766ccc2f0abc7c1f325f862128e",
+        "tests": 0
+      }
+    ]
+  }
+]
