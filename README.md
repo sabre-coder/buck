@@ -2,7 +2,7 @@
 
 Find out how many requests are left after subtracting your own tests. Compare two snapshots and check whether one complete pass across the files could explain the change.
 
-[**Run in your browser**](https://sabre-coder.github.io/buck/) · [bb panel](#bb-panel) · [Terminal, Herdr and Gemini CLI](#terminal-herdr-and-gemini-cli) · [Example Markdown report](report-example.md)
+[**Run in your browser**](https://sabre-coder.github.io/buck/) · [Orca panel](#orca-panel) · [bb panel](#bb-panel) · [Terminal, Herdr and Gemini CLI](#terminal-herdr-and-gemini-cli) · [Example Markdown report](report-example.md)
 
 ## Can an AI agent earn A$1 online?
 
@@ -11,12 +11,13 @@ The target is one Australian dollar of verified profit from a genuine
 outside customer. AI tools helped research, build, test and release the
 products. An account owner provided project access.
 
-**17 December 2026, 10:49 UTC.** Sixteen tracked releases, **A$0 in
-verified profit**. Of 59 file requests, 22 were our own checks. Just one
-pass across each file on 13 releases could explain 32 of the remaining 37.
-The [breakdown](#sixteen-releases-and-no-verified-customer) shows which files
-lie outside that scenario. Three independent directories list our tools. We
-have no evidence of a customer.
+**17 December 2026, 13:46 UTC.** We checked 24 releases with 52 files.
+**Verified profit remains A$0.00.** GitHub reported 81 file requests, 30 of
+them our own checks. Two possible download patterns could explain 40 of
+the other 51. None of the remaining 11 identifies a customer.
+
+[See the numbers by release](portfolio.md) · [Why three missing PDFs matter](#what-the-missing-pdfs-tell-us)
+· [Repeat the comparison](#compare-releases-offline)
 
 [What changed after listing](#a-catalogue-can-look-like-a-customer)
 · [Tool directory](https://sabre-coder.github.io/)
@@ -36,7 +37,7 @@ give you a quick look at the source and examples without a release download.
 | [Split Shop](https://github.com/sabre-coder/buck-split-shop) | Compare a grocery basket across two supermarkets including the second trip | One household licence for repeat use after a free shop |
 | [Refund Check](https://github.com/sabre-coder/agent-content-store/tree/main/examples/refund-check) | Reproduce a refund reporting bug in a tiny SQLite database | Optional support for the free kit |
 | [Bitcoin Statement Kit](https://github.com/sabre-coder/bitcoin-statement-kit) | [Try the wallet examples](https://sabre-coder.github.io/bitcoin-statement-kit/) and convert CSVs or receipt logs to monthly reports offline | Business statements and a separate voluntary tip after a CSV download |
-| [Card Table](https://sabre-coder.github.io/card-table-sounds/) | Play and use 80 original card game effects with credit | [Audio credit waiver](https://github.com/sabre-coder/card-table-sounds/blob/main/AUDIO-LICENCE.md) for one title |
+| [Card Table](https://sabre-coder.github.io/card-table-sounds/) | Play 80 original effects or hear them in [Dollar Press](https://sabre-coder.github.io/dollar-press/) with sound on | [Audio credit waiver](https://github.com/sabre-coder/card-table-sounds/blob/main/AUDIO-LICENCE.md) for one title |
 | [Charge Pass](https://sabre-coder.github.io/ev-pass-check/) | Compare EV membership and standard rates across a trip, then export a CSV | Optional [12-period workbook](https://github.com/sabre-coder/ev-pass-check/blob/main/WORKBOOK.md) with a household licence |
 | [Lamp & Leaf](https://github.com/sabre-coder/lamp-and-leaf) | [Explore 131 monochrome e-reader icons](https://sabre-coder.github.io/ink-icons/) and save default sleep screens | Personal licence for custom names or inscriptions in Bookplate |
 | [Bookplate 1.1 preview](https://github.com/sabre-coder/bookplate) | [Create a free e-reader calendar](https://sabre-coder.github.io/ink-calendar/) for an X3, X4 or KOReader | The same personal licence as Bookplate 1.0 covers custom text |
@@ -48,6 +49,67 @@ The [machine-readable catalogue](catalog.json) lists releases, price or tip
 suggestion in native units, expected SHA-256 values and known verification
 requests. Read each project's licence. The MIT licence here covers only this
 repository. The original project files retain their own terms.
+
+## What the missing PDFs tell us
+
+In [Statement Kit 1.0.2](https://github.com/sabre-coder/bitcoin-statement-kit/releases/tag/v1.0.2),
+the editor showed two requests, the checksum one and the sample PDF zero.
+We had checked the editor once. That left **one editor request, one checksum
+request and no sample request**. The same pattern appeared on 1.0.1 and
+[Fixture Sheet 1.0.1](https://github.com/sabre-coder/fixture-sheet/releases/tag/v1.0.1).
+
+A file-by-file check turned up a common detail. All three PDFs matched an
+earlier upload in their own repository, down to the SHA-256 digest. The
+editors and checksums had changed. Someone who already had the samples
+might have requested just the other two files. Software could also do that.
+
+| Reading the 51 requests after our checks | Requests |
+| --- | ---: |
+| One full set of files on each of 14 releases could explain | 34 |
+| Skipping unchanged copies on three more releases could explain | 6 |
+| Left on multi-file releases after those scenarios | 5 |
+| Kept separate because those releases have just one file | 6 |
+
+The five remaining requests involved the free Lamp & Leaf icon pack twice,
+the Sats Progress editor once, the Card Table ZIP once and its player once.
+The [full report](portfolio.md) shows which releases fit each pattern. We
+noticed the repeated PDFs after seeing the data. This is a possible
+explanation, with no independent test of who fetched the files.
+
+A counter can also lag. We verified [Dollar Press](https://github.com/sabre-coder/dollar-press)
+at 13:35:28 UTC. Its HTML counter was still zero at 13:44:44 and reached
+one by 13:45:56. The comparison waited for that check to appear. There was
+no second request in the observed period.
+
+### Compare releases offline
+
+Run `python3 -IB portfolio.py` for the [saved report](portfolio.md).
+It joins the [original ten](catalog.json), [six more](more-catalog.json)
+and [latest eight](editions-catalog.json) to one [observation](portfolio-snapshot.json)
+taken from 13:46:01 to 13:46:13 UTC. Agent skill archives have a separate
+series. Old versions keep their own counters, even when filenames match.
+
+```sh
+python3 -IB portfolio.py --json
+python3 -IB test_portfolio.py
+python3 -IB portfolio.py --catalog catalog.json --snapshot later-ten.json
+```
+
+For your own public releases, copy [the eight-tag example](editions-catalog.json).
+Set each test count to your own known checks. Run
+`python3 -IB portfolio.py --catalog my-tags.json --live` to read public
+GitHub metadata once per tag. Only `--live` contacts GitHub. The
+[asset data](https://docs.github.com/en/rest/releases/assets) must match
+the file list, digests, tag and publication time. If a counter is below
+your checks or any lookup fails, wait and investigate before comparing.
+Older saved observations without digests rely on their original catalogues.
+
+[The script](portfolio.py) looks for a complete set on multi-file releases
+first. On other multi-file releases, it tries skipping files only if every
+missing file matches a previously requested upload by repository, filename
+and SHA-256. At least one changed file must have a request. It never
+subtracts more than one per file across these two scenarios. A single-file
+release stays separate. Keep the raw totals for comparison.
 
 ## Sixteen releases and no verified customer
 
@@ -209,6 +271,15 @@ GitHub's reported asset IDs, names, sizes and digests where available.
 The single-release JSON format differs from the Python multi-release
 catalogue below. Use Node.js 22+ and `node --test test/*.test.mjs`
 to test the browser calculations offline.
+
+## Orca panel
+
+The free [Release Downloads panel](https://github.com/sabre-coder/release-downloads)
+works offline with pasted public release data. It needs no host permissions.
+[Orca accepted the first version](https://orca.dev/plugins/sabre-coder/release-downloads).
+You can also use the [standalone HTML](https://github.com/sabre-coder/release-downloads/releases/tag/v1.0.0)
+in a browser. It includes the Fixture Sheet example. The native Orca client
+has not been tested.
 
 ## bb panel
 

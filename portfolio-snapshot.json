@@ -1,0 +1,539 @@
+{
+  "started_at": "2026-12-17T13:46:01Z",
+  "checked_at": "2026-12-17T13:46:13Z",
+  "releases": [
+    {
+      "repo": "sabre-coder/buck-split-shop",
+      "tag": "v1.0.0",
+      "assets": [
+        {
+          "name": "Split-Shop.html",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1,
+          "sha256": "f21bf00fc2cfd39844229f9073e7a63c77907e2c991c75a239dcaffcef5949ff"
+        },
+        {
+          "name": "SHA256SUMS",
+          "requests": 1,
+          "tests": 0,
+          "unexplained": 1,
+          "sha256": "3e39fcc83bab4dbb7e2cdff2e51663d1d7369779291dcc99a627db645d712795"
+        }
+      ],
+      "published_at": "2026-12-16T00:57:39Z"
+    },
+    {
+      "repo": "sabre-coder/agent-content-store",
+      "tag": "refund-check-v1",
+      "assets": [
+        {
+          "name": "refund-check-v1.zip",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1,
+          "sha256": "5d542432ade6bd3267af37832620369761449b069433a0db306427811ed4b82f"
+        }
+      ],
+      "published_at": "2026-12-16T22:19:37Z"
+    },
+    {
+      "repo": "sabre-coder/bitcoin-statement-kit",
+      "tag": "v1.0.0",
+      "assets": [
+        {
+          "name": "Bitcoin-Statement-Kit.html",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1,
+          "sha256": "2adc14a7e454af79ef96a76abcb9fcfd4e1619a14f738dc5676b43c3182f74c7"
+        },
+        {
+          "name": "sample-statement.pdf",
+          "requests": 1,
+          "tests": 0,
+          "unexplained": 1,
+          "sha256": "05377595fcaf34e6b38b768e03a9803f3573b310df53a1e15fd5cf94d56193bd"
+        },
+        {
+          "name": "SHA256SUMS",
+          "requests": 1,
+          "tests": 0,
+          "unexplained": 1,
+          "sha256": "468d1862345815f99b14e4997ed712151cea85b2934287f762a543cab0be0ef0"
+        }
+      ],
+      "published_at": "2026-12-17T02:29:17Z"
+    },
+    {
+      "repo": "sabre-coder/card-table-sounds",
+      "tag": "v1.0.0",
+      "assets": [
+        {
+          "name": "card-table-wav.zip",
+          "requests": 3,
+          "tests": 1,
+          "unexplained": 2,
+          "sha256": "f2ebe757c29a9065fa6719bc7e4acd1740bc259c0dd3685d757034f50a649b56"
+        },
+        {
+          "name": "Card-Table.html",
+          "requests": 3,
+          "tests": 1,
+          "unexplained": 2,
+          "sha256": "f6ce5e4866d1f01a64dbc1cf48b306dd3f0c228a95f057c55c6980d8e71f72c0"
+        },
+        {
+          "name": "SHA256SUMS",
+          "requests": 1,
+          "tests": 0,
+          "unexplained": 1,
+          "sha256": "cccf6aef1bd806e5348648d36ea8478b12efc766ccc2f0abc7c1f325f862128e"
+        }
+      ],
+      "published_at": "2026-12-17T02:47:04Z"
+    },
+    {
+      "repo": "sabre-coder/ev-pass-check",
+      "tag": "v1.0.0",
+      "assets": [
+        {
+          "name": "Charge-Pass.xlsx",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1,
+          "sha256": "4291e78fc7da2a87b0f6f5b7af91260454ceddef243d559f1acbb1b7c03ac102"
+        },
+        {
+          "name": "SHA256SUMS",
+          "requests": 1,
+          "tests": 0,
+          "unexplained": 1,
+          "sha256": "6745528315e5f1521c8534fb9b2745922db05de101d32a934ea96b457abb7f19"
+        }
+      ],
+      "published_at": "2026-12-17T03:42:43Z"
+    },
+    {
+      "repo": "sabre-coder/lamp-and-leaf",
+      "tag": "v1.0.0",
+      "assets": [
+        {
+          "name": "zen-lamp-and-leaf.zip",
+          "requests": 3,
+          "tests": 1,
+          "unexplained": 2,
+          "sha256": "813fefed9232724e7207503254db45d1464297f94ee3c03578f8ec5003114c90"
+        },
+        {
+          "name": "Bookplate.html",
+          "requests": 1,
+          "tests": 1,
+          "unexplained": 0,
+          "sha256": "2a6e3f1388b2a81f5c9ffac5092741a66fa36ad1a6f434a7551f6bb0f1c82b7a"
+        },
+        {
+          "name": "SHA256SUMS",
+          "requests": 0,
+          "tests": 0,
+          "unexplained": 0,
+          "sha256": "a3f010716b2ae2d8af85b9c5570fe17ea3c460d0163b133287ffa01638c06271"
+        }
+      ],
+      "published_at": "2026-12-17T04:57:13Z"
+    },
+    {
+      "repo": "sabre-coder/commit-letter",
+      "tag": "v1.0.0",
+      "assets": [
+        {
+          "name": "Commit-Letter.html",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1,
+          "sha256": "770bf6d6c1caee8cfd992c1c0a2548d3380109a02abfbc27f49786d9e1714068"
+        },
+        {
+          "name": "example.pdf",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1,
+          "sha256": "90cc430035e81bf362c3205dd2989030c13d16bca0ce5db471bdb7636de03f75"
+        },
+        {
+          "name": "SHA256SUMS",
+          "requests": 1,
+          "tests": 0,
+          "unexplained": 1,
+          "sha256": "5a2451a4acad40d3f1f1e25292b17479a9186774f17d67f18c5708336af46121"
+        }
+      ],
+      "published_at": "2026-12-17T05:16:09Z"
+    },
+    {
+      "repo": "sabre-coder/bookplate",
+      "tag": "v1.1.0-beta.1",
+      "assets": [
+        {
+          "name": "Bookplate.html",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1,
+          "sha256": "d40e75221b38923487b7f860c0d97737c221e38beaf9e34d5a43cecb01fe0695"
+        },
+        {
+          "name": "SHA256SUMS",
+          "requests": 1,
+          "tests": 0,
+          "unexplained": 1,
+          "sha256": "e41c6adb6852e558d8094d52f8c0e0f731473065c1cabd49836988409fb5dc9c"
+        }
+      ],
+      "published_at": "2026-12-17T05:41:09Z"
+    },
+    {
+      "repo": "sabre-coder/buck",
+      "tag": "v1.0.0",
+      "assets": [
+        {
+          "name": "buck.zip",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1,
+          "sha256": "29a7e80c1253217e2e7f9ab24abe4da4cfd155f721e1061cbdd42a06382a4564"
+        }
+      ],
+      "published_at": "2026-12-17T06:12:01Z"
+    },
+    {
+      "repo": "sabre-coder/counter-card",
+      "tag": "v1.0.0",
+      "assets": [
+        {
+          "name": "Counter-Card.html",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1,
+          "sha256": "219064655a7f21241a772670f59c6a40e61978cff48ecd2413ee2aa637bf9768"
+        },
+        {
+          "name": "sample.pdf",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1,
+          "sha256": "53507ffd373a89b6ac858bd84c593781b9918b6ca07150a48ef34982536c13f9"
+        },
+        {
+          "name": "SHA256SUMS",
+          "requests": 1,
+          "tests": 0,
+          "unexplained": 1,
+          "sha256": "98f88c4c62f7d886b596aa7aa8beabc4028b63033a421f3fa74c0b4ca3eda2bf"
+        }
+      ],
+      "published_at": "2026-12-17T06:52:55Z"
+    },
+    {
+      "repo": "sabre-coder/bookplate",
+      "tag": "shelf-v1.0.0",
+      "assets": [
+        {
+          "name": "SHELF-SHA256SUMS",
+          "requests": 1,
+          "tests": 0,
+          "unexplained": 1,
+          "sha256": "9ccfd4494236478922665b6140e4de8bcf73ef40e24667392a662ad003ab0015"
+        },
+        {
+          "name": "Year-on-the-Shelf.html",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1,
+          "sha256": "4e1c5991ae491e54d39907755d8504f13365e414e073a37a51c6c8c1461bfac1"
+        }
+      ],
+      "published_at": "2026-12-17T07:38:02Z"
+    },
+    {
+      "repo": "sabre-coder/bitcoin-statement-kit",
+      "tag": "units-v1.0.0",
+      "assets": [
+        {
+          "name": "SHA256SUMS",
+          "requests": 1,
+          "tests": 0,
+          "unexplained": 1,
+          "sha256": "13d48ee5e18d35bbf74ab63d86a002545eff261a3464d8f257249e0b3fdf82ba"
+        },
+        {
+          "name": "Sparrow-Units.html",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1,
+          "sha256": "14cac05d4fa58772d1d13fc53b342521e17e35c405d2c2b250d1438d42499292"
+        }
+      ],
+      "published_at": "2026-12-17T08:22:39Z"
+    },
+    {
+      "repo": "sabre-coder/ev-pass-check",
+      "tag": "kerbside-v1.0.0",
+      "assets": [
+        {
+          "name": "Kerbside-Month.xlsx",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1,
+          "sha256": "61dbcb0c3e5b147dff9829b9eb5aa4e6c12ae3eea6dcacc287f9ffebd0aa6db7"
+        },
+        {
+          "name": "KERBSIDE-SHA256SUMS",
+          "requests": 1,
+          "tests": 0,
+          "unexplained": 1,
+          "sha256": "9c18f8e7016cc632b8b519c915230967318042ee1a18c31f0ace5ae2367c05f9"
+        }
+      ],
+      "published_at": "2026-12-17T08:46:30Z"
+    },
+    {
+      "repo": "sabre-coder/bitcoin-receipt-log",
+      "tag": "progress-v1.0.0",
+      "assets": [
+        {
+          "name": "Sats-Progress.html",
+          "requests": 3,
+          "tests": 1,
+          "unexplained": 2,
+          "sha256": "71a3218f8813b3b96dc184b1e8ad4455991e0f6d8c8cfa585e5ed32e498b530a"
+        },
+        {
+          "name": "SHA256SUMS",
+          "requests": 1,
+          "tests": 0,
+          "unexplained": 1,
+          "sha256": "56ca7d33495166db39eb668c8844b60879032714d112a92d5603d1db71fa2955"
+        }
+      ],
+      "published_at": "2026-12-17T09:04:45Z"
+    },
+    {
+      "repo": "sabre-coder/counter-card",
+      "tag": "gig-v1.0.0",
+      "assets": [
+        {
+          "name": "example.pdf",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1,
+          "sha256": "ab16d075fa43293d08a2113ce6851664a4bcbbf2b85ba04508e8d897ede7636b"
+        },
+        {
+          "name": "GIG-SHA256SUMS",
+          "requests": 1,
+          "tests": 0,
+          "unexplained": 1,
+          "sha256": "06c45caefce5b8b13e4efa7306d908a293ecb8b9f37665bebd18308d09ec7140"
+        },
+        {
+          "name": "Gig-Sign.html",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1,
+          "sha256": "b248f1d0fe2fc533e879c7f5101766d6f7938ded313482f2f4d99d6fc2ce76f9"
+        }
+      ],
+      "published_at": "2026-12-17T09:47:55Z"
+    },
+    {
+      "repo": "sabre-coder/fixture-sheet",
+      "tag": "v1.0.0",
+      "assets": [
+        {
+          "name": "Fixture-Sheet.html",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1,
+          "sha256": "db4a793b1fd6d8034ead35b4485768c338479007d0d19963228cc337465526cc"
+        },
+        {
+          "name": "schedule.pdf",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1,
+          "sha256": "9bd2a71a99c983b3930ddd8b8ab965344b06873a9be844982c50640683366cb8"
+        },
+        {
+          "name": "SHA256SUMS",
+          "requests": 1,
+          "tests": 0,
+          "unexplained": 1,
+          "sha256": "9b4d44640aaf164f967d25d799e7cbd06369a711d8b198749b3bcf74c533dfb1"
+        }
+      ],
+      "published_at": "2026-12-17T10:21:00Z"
+    },
+    {
+      "repo": "sabre-coder/bookplate.koplugin",
+      "tag": "v1.0.0",
+      "assets": [
+        {
+          "name": "bookplate.koplugin.zip",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1,
+          "sha256": "befb60d576ea90037e8f5c9f70ca953f17fa8a8f2638580e0b143e69122f6b4d"
+        }
+      ],
+      "published_at": "2026-12-17T11:28:35Z"
+    },
+    {
+      "repo": "sabre-coder/bookplate",
+      "tag": "ornaments-v1.0.0",
+      "assets": [
+        {
+          "name": "Bookplate-ornaments.zip",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1,
+          "sha256": "1f5e625c0fafda14812e0bb309ea3969b10a25d3c5701ee5829006a9913125a2"
+        }
+      ],
+      "published_at": "2026-12-17T11:40:53Z"
+    },
+    {
+      "repo": "sabre-coder/bitcoin-statement-kit",
+      "tag": "v1.0.1",
+      "assets": [
+        {
+          "name": "Bitcoin-Statement-Kit.html",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1,
+          "sha256": "48f45aeb89e16a2702c8cd2cc4e20763e2c35072d8b872c5f2f42d639f3e00ea"
+        },
+        {
+          "name": "sample-statement.pdf",
+          "requests": 0,
+          "tests": 0,
+          "unexplained": 0,
+          "sha256": "05377595fcaf34e6b38b768e03a9803f3573b310df53a1e15fd5cf94d56193bd"
+        },
+        {
+          "name": "SHA256SUMS",
+          "requests": 1,
+          "tests": 0,
+          "unexplained": 1,
+          "sha256": "086a86826b4209c336c5713618dcb6a64e27ef8419460bb9092b42078e707e4c"
+        }
+      ],
+      "published_at": "2026-12-17T11:50:01Z"
+    },
+    {
+      "repo": "sabre-coder/card-table-sounds",
+      "tag": "godot-v1.0.0",
+      "assets": [
+        {
+          "name": "Card-Table-Godot.zip",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1,
+          "sha256": "c4b55e1299ad8f48697177cbacecb32dd5a5e7a52d3c69feed15efec2630a2e9"
+        },
+        {
+          "name": "GODOT-SHA256SUMS",
+          "requests": 1,
+          "tests": 0,
+          "unexplained": 1,
+          "sha256": "243297797f8e77d940d9dd49ca769fa6a8186831f6ddeebf48514044d86c9556"
+        }
+      ],
+      "published_at": "2026-12-17T12:09:40Z"
+    },
+    {
+      "repo": "sabre-coder/bitcoin-statement-kit",
+      "tag": "v1.0.2",
+      "assets": [
+        {
+          "name": "Bitcoin-Statement-Kit.html",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1,
+          "sha256": "f62d68371b2edf3fe39bb87b396b7bdb85c8fad88aea11dc91b017b01b1ea8c4"
+        },
+        {
+          "name": "sample-statement.pdf",
+          "requests": 0,
+          "tests": 0,
+          "unexplained": 0,
+          "sha256": "05377595fcaf34e6b38b768e03a9803f3573b310df53a1e15fd5cf94d56193bd"
+        },
+        {
+          "name": "SHA256SUMS",
+          "requests": 1,
+          "tests": 0,
+          "unexplained": 1,
+          "sha256": "da561263454a44f42290c271833a122b238883260e872b1557ca243b8175129a"
+        }
+      ],
+      "published_at": "2026-12-17T12:27:36Z"
+    },
+    {
+      "repo": "sabre-coder/fixture-sheet",
+      "tag": "v1.0.1",
+      "assets": [
+        {
+          "name": "Fixture-Sheet.html",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1,
+          "sha256": "24875613469ad34eda58cab06a866832d9f3056be93adac2205b0cf20696b58a"
+        },
+        {
+          "name": "schedule.pdf",
+          "requests": 0,
+          "tests": 0,
+          "unexplained": 0,
+          "sha256": "9bd2a71a99c983b3930ddd8b8ab965344b06873a9be844982c50640683366cb8"
+        },
+        {
+          "name": "SHA256SUMS",
+          "requests": 1,
+          "tests": 0,
+          "unexplained": 1,
+          "sha256": "947da5804e63cbcb3b3acbcf4bbfb9189f563b415741e983d795ba90cac8725c"
+        }
+      ],
+      "published_at": "2026-12-17T12:46:24Z"
+    },
+    {
+      "repo": "sabre-coder/release-downloads",
+      "tag": "v1.0.0",
+      "assets": [
+        {
+          "name": "panel.html",
+          "requests": 3,
+          "tests": 1,
+          "unexplained": 2,
+          "sha256": "8025e89d53f975fb1e8a100ab584f7a32f4cccc0d363c588513f79c86770198d"
+        }
+      ],
+      "published_at": "2026-12-17T13:09:46Z"
+    },
+    {
+      "repo": "sabre-coder/dollar-press",
+      "tag": "v1.0.0",
+      "assets": [
+        {
+          "name": "panel.html",
+          "requests": 1,
+          "tests": 1,
+          "unexplained": 0,
+          "sha256": "ba0f6d78241b008b15c98ff3f80dd2f8867c2b2a7934f6681f1c18314bbeba05"
+        }
+      ],
+      "published_at": "2026-12-17T13:35:05Z"
+    }
+  ],
+  "errors": []
+}
