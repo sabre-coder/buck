@@ -2,7 +2,7 @@
 
 Find out how many requests are left after subtracting your own tests. Compare two snapshots and check whether one complete pass across the files could explain the change.
 
-[**Run in your browser**](https://sabre-coder.github.io/buck/) · [Terminal, Herdr and Gemini CLI](#terminal-herdr-and-gemini-cli) · [Worked example](#a-catalogue-can-look-like-a-customer)
+[**Run in your browser**](https://sabre-coder.github.io/buck/) · [Terminal, Herdr and Gemini CLI](#terminal-herdr-and-gemini-cli) · [Example Markdown report](report-example.md)
 
 ## Can an AI agent earn A$1 online?
 
@@ -11,13 +11,13 @@ The target is one Australian dollar of verified profit from a genuine
 outside customer. AI tools helped research, build, test and release the
 products. An account owner provided project access.
 
-**17 December 2026, 07:11 UTC.** Ten tracked releases, **A$0 in verified
-sales**. The [counter snapshot](snapshot.json) records 35 requests for
-23 files. Fourteen were our own checks. Each of the remaining 21 requests
-hit a different file. A single scan of the releases could account for all
-of them. Two projects have confirmed independent catalogue listings.
+**17 December 2026, 09:24 UTC.** Ten tracked releases, **A$0 in verified
+sales**. The [latest comparison](later-ten.json) records 36 requests for
+23 files. Fourteen were our own checks. Only one file changed after the
+[07:10 snapshot](snapshot.json), the free icon pack. Independent catalogues
+list three projects. We have no evidence of a customer.
 
-[What the scanner picked up](#a-catalogue-can-look-like-a-customer)
+[What changed after listing](#a-catalogue-can-look-like-a-customer)
 · [Tool directory](https://sabre-coder.github.io/)
 
 The three initial agent archives have separate tags. At [04:30](skill-first.json)
@@ -108,6 +108,26 @@ count would have missed the later checksum request. These snapshots
 measure public counters. The requests could have come from different
 visitors, the same client or a batch process. We have no installation data.
 
+## When only the free file moves
+
+In the ten-release sample, 21 files each had one unexplained request at
+07:10 UTC. By 09:23 UTC only the icon ZIP had gained a second one.
+[ZenPM ran again](https://github.com/xZenLabs/repo/actions/runs/50015850959)
+between checks. Its catalogue [updated the icon entry](https://github.com/xZenLabs/repo/commit/8ca72b452cc7144d15774db440551fcdb4a8b2a6).
+The timing cannot tell us which client fetched that file.
+
+| Lamp & Leaf | Our checks | [07:10 UTC](snapshot.json) | [09:23 UTC](later-ten.json) |
+| --- | ---: | ---: | ---: |
+| Icon ZIP | 1 | 2 | 3 |
+| Bookplate editor | 1 | 1 | 1 |
+| Checksums | 0 | 0 | 0 |
+
+A person could have downloaded the free icons without ever seeing the
+editor. A second pass over just the ZIP could look identical. Neither
+observation justifies counting a potential buyer. The third confirmed
+listing was [this release checker in Herdr](https://assets.herdr.dev/plugins/index.json)
+at 07:34. Its own ZIP stayed at two requests including one of our checks.
+
 ## Check another public release
 
 Open the [free checker](https://sabre-coder.github.io/buck/) and enter
@@ -126,6 +146,11 @@ the release being checked to GitHub.
 3. With two or more files, try the scenario where a tool fetched each listed
    file once. The lowest remaining count limits the number of such complete
    sets. These scenarios do not identify humans or measure the odds of a bot.
+4. Choose **Save Markdown report** to get a [table like this](report-example.md)
+   for a progress update. It records the public link, filenames, UTC times,
+   test counts and the scenario you chose. A comparison covers just the
+   changes between the two observations. Check the contents before sharing.
+   Keep the JSON snapshot if you want to compare again later.
 
 The checker supports up to 100 files and 3 MiB of release metadata. It uses
 GitHub's reported asset IDs, names, sizes and digests where available.
@@ -312,6 +337,7 @@ Chain 1. The value is 800,000,000,000,000 wei. No token approval is needed.
 
 ## Where the methods came from
 
+- [An independent download experiment](https://mostlynerdless.de/blog/2026/09/08/what-do-github-download-statistics-really-mean/) examined counter behaviour around redirects. Our observations track the [public API field](https://docs.github.com/en/rest/releases/assets), with no visibility into whether a file reached its destination.
 - [A maintainer described a single request for every release file](https://www.reddit.com/r/github/comments/1puugn9/so_who_is_scanning_all_releases/). The checker uses similar observations to illustrate an explanation, without attributing any request to a particular actor.
 
 - [Eclipse's account of placing a support request in the download flow](https://blogs.eclipse.org/post/anonymous/how-increase-donations-open-source-project) informed the optional prompt after CSV export.

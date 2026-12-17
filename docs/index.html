@@ -28,7 +28,7 @@
     <section aria-labelledby="title" class="hero">
       <div>
         <h1 id="title">Check your GitHub<br>release downloads.</h1>
-        <p>Subtract your test downloads and see what a tool fetching every file could explain.</p>
+        <p>Subtract your tests, check what a complete scan could explain and save the results as Markdown.</p>
       </div>
       <form id="lookup" novalidate autocomplete="off">
         <label for="project">Public repository or release link</label>
@@ -97,11 +97,12 @@
           Save snapshot
         </button>
         <button id="choose" type="button" class="secondary">Compare earlier snapshot</button>
+        <button id="markdown" type="button" class="secondary" aria-describedby="local">Save Markdown report</button>
         <button id="reset" type="button" class="secondary" hidden>Show lifetime counts</button>
         <button id="demo" type="button" class="link">Try the 11-minute comparison</button>
         <input id="prior" type="file" accept=".json,application/json" hidden aria-label="Earlier Buck JSON snapshot">
       </div>
-      <p id="local">A snapshot saves cumulative counts and tests as JSON. Compare it here after your next lookup. Files stay on this device.</p>
+      <p id="local">Use the JSON snapshot for your next comparison. The Markdown report includes the release link, filenames, test counts and current scenario. Review before sharing. Both files stay on your device.</p>
       <p id="file-status" role="status"></p>
       <p id="thanks" hidden>Found this useful? <a href="https://github.com/sabre-coder/buck#support">Support this open-source tool</a>.</p>
     </section>

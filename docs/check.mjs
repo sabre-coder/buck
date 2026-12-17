@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 import {target,endpoint,source,fromAPI,validate,difference,parseCount,analyse,save} from './release.mjs';
 import {current,earlier} from './example.mjs';
+import {report as markdownReport} from './report.mjs';
 
 const byId = id => document.getElementById(id);
 const count = n => n == null ? '–' : n.toLocaleString('en-US');
@@ -20,6 +21,7 @@ function total(id,n) {
 function scenario() {
   const possible = computed && rows.length > 1 && computed.unknown && computed.limit;
   byId('model').hidden = !possible;
+  byId('markdown').disabled = !computed || (Boolean(possible) && parseCount(byId('sets').value,computed.limit) === null);
   if (!computed) return text('note','Correct the test counts first. A delay in updating counters can hide a recent request.');
   if (!computed.unknown) return text('note','All reported requests are accounted for. No further requests to model.');
   if (rows.length === 1) return text('note','This release has only one uploaded file. A pattern across files cannot be checked.');
@@ -184,12 +186,17 @@ byId('project').addEventListener('input',()=>{
   text('message','');
 });
 
-byId('sets').addEventListener('input',scenario);
+function editScenario() {
+  status('');
+  byId('thanks').hidden = true;
+  scenario();
+}
+byId('sets').addEventListener('input',editScenario);
 for(const [id,delta] of [['plus',1],['minus',-1]]) byId(id).addEventListener('click',()=>{
   const field=byId('sets');
   const n=parseCount(field.value,computed.limit) ?? 0;
   field.value=String(Math.max(0,Math.min(computed.limit,n+delta)));
-  scenario();
+  editScenario();
 });
 byId('demo').addEventListener('click',()=>{
   render(current,true,earlier);
@@ -224,19 +231,30 @@ byId('prior').addEventListener('change',async event=>{
     if (generation===view) status(err.message+' The report is unchanged.',true);
   }
 });
-byId('save').addEventListener('click',()=>{
-  if (!computed) return;
-  const exported=save(data,prior,editors.map(e=>Number(e.input.value)));
-  const url=URL.createObjectURL(new Blob([JSON.stringify(exported,null,2)+'\n'],{type:'application/json'}));
+function download(body,type,extension) {
+  const url=URL.createObjectURL(new Blob([body],{type}));
   const link=document.createElement('a');
   link.href=url;
-  link.download='release-'+exported.id+'-'+exported.checked_at.slice(0,19).replace(/\D/g,'')+'.json';
+  link.download='release-'+data.id+'-'+data.checked_at.slice(0,19).replace(/\D/g,'')+extension;
   document.body.append(link);
   link.click();
   link.remove();
   setTimeout(()=>URL.revokeObjectURL(url),30000);
-  status('Snapshot prepared. It contains the release, file details, counters and your test counts. The scenario is excluded.');
   byId('thanks').hidden=false;
+}
+byId('save').addEventListener('click',()=>{
+  if (!computed) return;
+  const exported=save(data,prior,editors.map(e=>Number(e.input.value)));
+  download(JSON.stringify(exported,null,2)+'\n','application/json','.json');
+  status('Snapshot prepared. It contains the release, file details, counters and your test counts. The scenario is excluded.');
+});
+byId('markdown').addEventListener('click',()=>{
+  if (!computed) return;
+  const sets=computed.limit ? parseCount(byId('sets').value,computed.limit) : 0;
+  if (sets===null) return;
+  const body=markdownReport(data,prior,editors.map(e=>Number(e.input.value)),sets);
+  download(body,'text/markdown;charset=utf-8',prior?'-change.md':'.md');
+  status('Markdown report prepared. Review it before sharing. Keep a JSON snapshot to compare these counts later.');
 });
 
 render(current,true);
