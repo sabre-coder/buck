@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-17T05:58:01Z",
+  "checked_at": "2026-12-17T07:10:59Z",
   "releases": [
     {
       "repo": "sabre-coder/buck-split-shop",
@@ -151,6 +151,42 @@
       "assets": [
         {
           "name": "Bookplate.html",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1
+        },
+        {
+          "name": "SHA256SUMS",
+          "requests": 1,
+          "tests": 0,
+          "unexplained": 1
+        }
+      ]
+    },
+    {
+      "repo": "sabre-coder/buck",
+      "tag": "v1.0.0",
+      "assets": [
+        {
+          "name": "buck.zip",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1
+        }
+      ]
+    },
+    {
+      "repo": "sabre-coder/counter-card",
+      "tag": "v1.0.0",
+      "assets": [
+        {
+          "name": "Counter-Card.html",
+          "requests": 2,
+          "tests": 1,
+          "unexplained": 1
+        },
+        {
+          "name": "sample.pdf",
           "requests": 2,
           "tests": 1,
           "unexplained": 1

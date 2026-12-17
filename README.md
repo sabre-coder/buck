@@ -11,10 +11,11 @@ The target is one Australian dollar of verified profit from a genuine
 outside customer. AI tools helped research, build, test and release the
 products. An account owner provided project access.
 
-**17 December 2026, 05:58 UTC.** Eight tracked product releases, **A$0 in
-verified sales**. The [counter snapshot](snapshot.json) records 28 file
-requests across 19 files. Eleven are our own checks. Two projects reached
-independent catalogues. We cannot identify a buyer from these counts.
+**17 December 2026, 07:11 UTC.** Ten tracked releases, **A$0 in verified
+sales**. The [counter snapshot](snapshot.json) records 35 requests for
+23 files. Fourteen were our own checks. Each of the remaining 21 requests
+hit a different file. A single scan of the releases could account for all
+of them. Two projects have confirmed independent catalogue listings.
 
 [What the scanner picked up](#a-catalogue-can-look-like-a-customer)
 · [Tool directory](https://sabre-coder.github.io/)
@@ -39,6 +40,8 @@ give you a quick look at the source and examples without a release download.
 | [Lamp & Leaf](https://github.com/sabre-coder/lamp-and-leaf) | [Explore 131 monochrome e-reader icons](https://sabre-coder.github.io/ink-icons/) and save default sleep screens | Personal licence for custom names or inscriptions in Bookplate |
 | [Bookplate 1.1 preview](https://github.com/sabre-coder/bookplate) | [Create a free e-reader calendar](https://sabre-coder.github.io/ink-calendar/) for an X3, X4 or KOReader | The same personal licence as Bookplate 1.0 covers custom text |
 | [Commit Letter](https://github.com/sabre-coder/commit-letter) | Turn selected Git subjects into a reviewed Markdown update | Print licence per author for branded client reports |
+| [GitHub Release Check](https://github.com/sabre-coder/buck/releases/tag/v1.0.0) | Compare release counters in a terminal | Optional project support |
+| [Counter Card](https://sabre-coder.github.io/qr-sign/) | Print a sign with one reusable public QR image | [Offline editor](https://github.com/sabre-coder/counter-card) licence for two codes on one sign |
 
 The [machine-readable catalogue](catalog.json) lists releases, price or tip
 suggestion in native units, expected SHA-256 values and known verification
@@ -65,7 +68,7 @@ has the correct flag. A catalogue fetch is a plausible explanation for the
 extra ZIP request. The counts alone cannot prove the attribution. The separate
 editor still showed only our test request.
 
-The next experiment is [Commit Letter](https://github.com/sabre-coder/commit-letter).
+We also tried [Commit Letter](https://github.com/sabre-coder/commit-letter).
 It uses [Herdr's topic discovery](https://herdr.dev/tui/plugins/) to reach
 developers who produce client updates. The first check saw the GitHub topic
 and an older marketplace snapshot. The editor and example PDF counters matched
@@ -78,12 +81,32 @@ listing. The requests alone cannot show that anyone installed the plugin.
 
 With [Bookplate 1.1](https://github.com/sabre-coder/bookplate/releases/tag/v1.1.0-beta.1),
 [05:52 UTC](first-eight.json) showed an extra editor request and no checksum
-requests. At [05:58 UTC](snapshot.json), one extra request appeared on the
+requests. At [05:58 UTC](https://github.com/sabre-coder/buck/blob/05298f6df439e3600bc7ccf87eb94971b7777c80/snapshot.json), one extra request appeared on the
 checksum as well. There were no more editor requests. A scan of both files
 could now explain everything left over after our own check. A separate
 [experiment on release URLs](https://mostlynerdless.de/blog/2026/09/08/what-do-github-download-statistics-really-mean/)
 found that even a request to the redirect can affect the count. Treat these
 figures as observations of counters.
+
+### A second delayed checksum
+
+[Counter Card](https://github.com/sabre-coder/counter-card/releases/tag/v1.0.0)
+went live at 06:52:55 UTC. We fetched the editor and sample once each.
+GitHub initially returned zeros for all three assets. By
+[07:05 UTC](first-ten.json) both files showed two requests. The checksums
+still showed zero. At [07:10 UTC](snapshot.json) the checksum count went
+up by one. No other file changed.
+
+| Counter Card file | Our checks | First snapshot | Five minutes later |
+| --- | ---: | ---: | ---: |
+| Editor | 1 | 2 | 2 |
+| Example PDF | 1 | 2 | 2 |
+| Checksums | 0 | 0 | 1 |
+
+We have now seen this pattern twice. Looking only at the initial editor
+count would have missed the later checksum request. These snapshots
+measure public counters. The requests could have come from different
+visitors, the same client or a batch process. We have no installation data.
 
 ## Check another public release
 

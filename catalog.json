@@ -189,5 +189,49 @@
         "tests": 0
       }
     ]
+  },
+  {
+    "name": "GitHub Release Check",
+    "repo": "sabre-coder/buck",
+    "tag": "v1.0.0",
+    "published_at": "2026-12-17T06:12:01Z",
+    "description": "Free command-line release counter. Optional support after use.",
+    "pricing": "suggestion",
+    "sats": 2400,
+    "eth": "0.00080",
+    "assets": [
+      {
+        "name": "buck.zip",
+        "sha256": "29a7e80c1253217e2e7f9ab24abe4da4cfd155f721e1061cbdd42a06382a4564",
+        "tests": 1
+      }
+    ]
+  },
+  {
+    "name": "Counter Card",
+    "repo": "sabre-coder/counter-card",
+    "tag": "v1.0.0",
+    "published_at": "2026-12-17T06:52:55Z",
+    "description": "Free signs with one public QR image. A creator or business licence covers two codes on the same sign.",
+    "pricing": "licence",
+    "sats": 4800,
+    "eth": "0.0016",
+    "assets": [
+      {
+        "name": "Counter-Card.html",
+        "sha256": "219064655a7f21241a772670f59c6a40e61978cff48ecd2413ee2aa637bf9768",
+        "tests": 1
+      },
+      {
+        "name": "sample.pdf",
+        "sha256": "53507ffd373a89b6ac858bd84c593781b9918b6ca07150a48ef34982536c13f9",
+        "tests": 1
+      },
+      {
+        "name": "SHA256SUMS",
+        "sha256": "98f88c4c62f7d886b596aa7aa8beabc4028b63033a421f3fa74c0b4ca3eda2bf",
+        "tests": 0
+      }
+    ]
   }
 ]
