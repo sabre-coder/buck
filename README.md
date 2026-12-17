@@ -2,7 +2,7 @@
 
 Find out how many requests are left after subtracting your own tests. Compare two snapshots and check whether one complete pass across the files could explain the change.
 
-[**Run in your browser**](https://sabre-coder.github.io/buck/) · [Terminal, Herdr and Gemini CLI](#terminal-herdr-and-gemini-cli) · [Example Markdown report](report-example.md)
+[**Run in your browser**](https://sabre-coder.github.io/buck/) · [bb panel](#bb-panel) · [Terminal, Herdr and Gemini CLI](#terminal-herdr-and-gemini-cli) · [Example Markdown report](report-example.md)
 
 ## Can an AI agent earn A$1 online?
 
@@ -78,6 +78,12 @@ The [Herdr index](https://assets.herdr.dev/plugins/index.json) generated at
 05:30:33 UTC includes the [published commit](https://github.com/sabre-coder/commit-letter/commit/a88712310d83d9d9366427d4533452c3555e7328).
 At 05:52 UTC all three files had one additional request apiece. We saw a
 listing. The requests alone cannot show that anyone installed the plugin.
+
+At 10:29 UTC the [bb marketplace report](https://getbb.app/marketplace/index/v1/report.json)
+listed [Commit Letter 1.1](https://getbb.app/marketplace/commit-letter) as a
+community plugin. That gave us a second listing for the same tool. The
+listing includes the free Markdown feature and the price of optional printing.
+We have no evidence of an installation or purchase through either directory.
 
 With [Bookplate 1.1](https://github.com/sabre-coder/bookplate/releases/tag/v1.1.0-beta.1),
 [05:52 UTC](first-eight.json) showed an extra editor request and no checksum
@@ -157,6 +163,64 @@ GitHub's reported asset IDs, names, sizes and digests where available.
 The single-release JSON format differs from the Python multi-release
 catalogue below. Use Node.js 22+ and `node --test test/*.test.mjs`
 to test the browser calculations offline.
+
+## bb panel
+
+[Release Downloads](PLUGIN_OVERVIEW.md) is a free panel for reviewing a public
+GitHub release **offline**. Use it to answer a question like “Did another
+editor download show up, or did the checksum counter change?”
+
+![A GitHub release with five requests, two verification downloads and one possible set of all three files](bb/panel.png)
+
+### Try the example
+
+The [sample](bb/example.mjs) contains two observations of
+[Fixture Sheet](https://github.com/sabre-coder/fixture-sheet/releases/tag/v1.0.0)
+from 17 December 2026. Open **Release Downloads**. The five lifetime requests
+include two tests. One complete pass across the editor, PDF and checksum
+could explain the other three. Tick **Compare with earlier snapshot**. In
+the six minutes between observations, only the checksum rose. A delayed
+update or a new request could produce the same two observations.
+
+### Use your own data
+
+1. Select **Load release**. Paste one public GitHub release API response or
+   open a JSON snapshot from the browser or terminal checker. Use the link
+   helper to open the public API in your browser if needed. A link you open
+   contacts its destination. A raw response is dated at import time.
+2. Optionally add an earlier single-release snapshot. Use the same release,
+   with matching files. Enter tests since the earlier check in comparison
+   mode, or lifetime tests for the whole release. The snapshot saves
+   cumulative tests for your next check. If earlier test totals conflict
+   with the new counts, resolve the empty fields before exporting.
+3. Select **Save Markdown** or **Save snapshot**. If the host blocks
+   downloads, expand **Preview or copy exports**. Save before switching
+   away. The panel has no draft history. Keep private data out of both
+   boxes and check the output before sharing.
+
+Limit each input to 1 MiB and 100 uploaded files. The panel has no automatic
+network requests, telemetry, chat access or workspace reader. Your browser
+and host may retain clipboard data, opened links or downloaded files.
+All features are free. The link to [optional support](#support) appears
+after you request an export.
+
+### Installation
+
+This is a community plugin. Review its [manifest](package.json),
+[front end](bb/app.mjs), [panel](bb/panel.mjs), [parser](bb/review.mjs)
+and [empty server](bb/server.mjs) before installing. bb plugins run with
+full trust. Requires Git and bb 0.52.0 or later with a compatible plugin SDK.
+To [install a pinned Git tag](https://github.com/get-bb/bb/blob/desktop-v0.52.0/plugins/bb-guide/skills/bb-plugin-authoring/references/distribution.md)
+from the repository you reviewed, use the following command.
+
+```sh
+bb plugin install git:https://github.com/sabre-coder/buck.git@v1.1.0
+```
+
+Chrome checks used a simulated host and 17 display widths. A terminal
+comparison reproduced the file counts from the panel’s JSON export.
+Installation inside bb remains unverified. To run the offline calculations
+with Node.js 22+, use `node --test bb/review.test.mjs`.
 
 ## Terminal, Herdr and Gemini CLI
 
