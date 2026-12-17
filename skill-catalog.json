@@ -1,0 +1,38 @@
+[
+  {
+    "repo": "sabre-coder/card-table-sounds",
+    "tag": "skill-v1.0.0",
+    "published_at": "2026-12-17T04:10:14Z",
+    "assets": [
+      {
+        "name": "card-table-sounds.zip",
+        "sha256": "62371b39fd9972f98d2418d32c7b8fd14d645b7b0eed1008072dbbafdf98fd6e",
+        "tests": 1
+      }
+    ]
+  },
+  {
+    "repo": "sabre-coder/buck-split-shop",
+    "tag": "skill-v1.0.0",
+    "published_at": "2026-12-17T04:10:23Z",
+    "assets": [
+      {
+        "name": "split-shop.zip",
+        "sha256": "b693bff660f7cc0ed38334bebf6aa4c18227de5dfaa0d9c6546dcdf1028112f8",
+        "tests": 1
+      }
+    ]
+  },
+  {
+    "repo": "sabre-coder/bitcoin-statement-kit",
+    "tag": "skill-v1.0.0",
+    "published_at": "2026-12-17T04:10:31Z",
+    "assets": [
+      {
+        "name": "wallet-history-csv.zip",
+        "sha256": "43784c695964a117398f37ff65136bfef0acd7a58cfe3b73f39b8b087c6ad848",
+        "tests": 1
+      }
+    ]
+  }
+]

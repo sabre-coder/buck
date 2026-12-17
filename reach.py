@@ -98,11 +98,13 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--json", action="store_true", help="Output plain JSON for reuse")
     parser.add_argument("--offline", action="store_true", help="Read the saved snapshot without network access")
+    parser.add_argument("--skills", action="store_true", help="Check the three skill ZIPs instead of the five main releases")
     args = parser.parse_args()
+    prefix = "skill-" if args.skills else ""
     if args.offline:
-        result = json.loads((HERE / "snapshot.json").read_text(encoding="utf8"))
+        result = json.loads((HERE / (prefix + "snapshot.json")).read_text(encoding="utf8"))
     else:
-        products = json.loads((HERE / "catalog.json").read_text(encoding="utf8"))
+        products = json.loads((HERE / (prefix + "catalog.json")).read_text(encoding="utf8"))
         result = observe(products)
     print(json.dumps(result, indent=2) if args.json else table(result))
     return 2 if result["errors"] else 0

@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src data:; connect-src https://api.github.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <title>GitHub release download checker · Buck</title>
+  <meta name="description" content="Check a public GitHub release for matching download counts. Subtract your own tests, compare two snapshots and see how many requests an automated fetch could explain.">
+  <link rel="canonical" href="https://sabre-coder.github.io/buck/">
+  <link rel="license" href="LICENSE.txt">
+  <link rel="stylesheet" href="check.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect width='36' height='36' fill='%23101d20' rx='8'/%3E%3Cpath d='M8 27V17 M17 27V9 M26 27V13' stroke='%23dfff8e' stroke-width='5'/%3E%3C/svg%3E">
+  <meta property="og:title" content="What do your GitHub release downloads tell you?">
+  <meta property="og:description" content="Remove your tests, compare public counters and check one possible pattern of automated requests.">
+  <meta property="og:url" content="https://sabre-coder.github.io/buck/">
+  <meta property="og:type" content="website">
+  <script type="module" src="check.mjs"></script>
+</head>
+<body>
+  <header>
+    <a href="https://github.com/sabre-coder/buck" class="logo" aria-label="Buck on GitHub">
+      <svg width="33" height="33" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" fill="currentColor" rx="9"/><path d="M9 27V17 M18 27V9 M27 27V13" stroke="#dfff8e" stroke-width="5"/></svg>Buck
+    </a>
+    <nav aria-label="Main"><a href="#method">How it works</a><a href="https://sabre-coder.github.io/">All tools <span aria-hidden="true">↗</span></a></nav>
+  </header>
+  <main>
+    <section aria-labelledby="title" class="hero">
+      <div>
+        <h1 id="title">Check your GitHub<br>release downloads.</h1>
+        <p>Subtract your test downloads and see what a tool fetching every file could explain.</p>
+      </div>
+      <form id="lookup" novalidate autocomplete="off">
+        <label for="project">Public repository or release link</label>
+        <div class="search">
+          <input type="text" id="project" aria-describedby="privacy" placeholder="owner/repository" maxlength="600" autocapitalize="none" spellcheck="false" autocomplete="off" required>
+          <button type="submit" id="fetch" disabled>Check release <span aria-hidden="true">↗</span></button>
+        </div>
+        <p id="privacy">Checks the latest release unless you paste a tag link. Sends the lookup to GitHub. No account, token or file downloads.</p>
+        <p id="message" role="status"></p>
+      </form>
+    </section>
+    <noscript><p>Enable JavaScript for the calculator or use the <a href="https://github.com/sabre-coder/buck#reproduce-the-release-counts">Python checker</a>.</p></noscript>
+    <section id="report" aria-labelledby="name" hidden>
+      <div class="title">
+        <div>
+          <div class="metadata"><span id="mode">Saved example</span><span id="time"></span></div>
+          <h2 id="name" tabindex="-1"><a id="origin"></a></h2>
+          <p id="range"></p>
+        </div>
+        <button type="button" id="restore" class="link" hidden>Show saved example</button>
+      </div>
+      <div class="analysis">
+        <div class="entries">
+          <div class="totals" aria-live="polite" aria-atomic="true">
+            <div><span>Requests</span><strong id="total">–</strong></div>
+            <div><span>Your tests</span><strong id="known">–</strong></div>
+            <div><span>Unexplained</span><strong id="unknown">–</strong></div>
+          </div>
+          <table aria-describedby="instructions">
+            <caption class="sr">Downloads and known tests for each attached file</caption>
+            <thead><tr><th scope="col">File</th><th scope="col">Requests</th><th scope="col">Your tests</th><th scope="col">Left</th></tr></thead>
+            <tbody id="files"></tbody>
+          </table>
+          <p id="instructions"></p>
+          <p role="alert" id="warning"></p>
+        </div>
+        <aside aria-labelledby="what">
+          <p class="eyebrow">A possible explanation</p>
+          <h3 id="what">What if a tool fetched every file?</h3>
+          <div id="model">
+            <div class="stepper">
+              <label for="sets">Full sets fetched</label>
+              <div>
+                <button id="minus" type="button" aria-label="Remove one set">−</button>
+                <input id="sets" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="16" autocomplete="off" aria-describedby="limit">
+                <button id="plus" type="button" aria-label="Add one set">+</button>
+              </div>
+            </div>
+            <div id="limit"></div>
+            <svg id="chart" viewBox="0 0 480 24" preserveAspectRatio="none" aria-hidden="true">
+              <rect width="480" height="24" fill="#465558"/>
+              <rect id="covered-bar" width="0" height="24" fill="#dfff8e"/>
+              <rect id="rest-bar" width="0" height="24" fill="#ffbc98"/>
+            </svg>
+            <dl>
+              <div><dt>Covered by this scenario</dt><dd id="covered">–</dd></div>
+              <div><dt>Still unexplained</dt><dd id="rest">–</dd></div>
+            </dl>
+          </div>
+          <p id="note" role="status"></p>
+        </aside>
+      </div>
+      <div class="actions">
+        <button id="save" type="button" class="primary">
+          <svg aria-hidden="true" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 20 20"><path d="M10 2v11m-5-5 5 5 5-5M3 12v5h14v-5"/></svg>
+          Save snapshot
+        </button>
+        <button id="choose" type="button" class="secondary">Compare earlier snapshot</button>
+        <button id="reset" type="button" class="secondary" hidden>Show lifetime counts</button>
+        <button id="demo" type="button" class="link">Try the 11-minute comparison</button>
+        <input id="prior" type="file" accept=".json,application/json" hidden aria-label="Earlier Buck JSON snapshot">
+      </div>
+      <p id="local">A snapshot saves cumulative counts and tests as JSON. Compare it here after your next lookup. Files stay on this device.</p>
+      <p id="file-status" role="status"></p>
+      <p id="thanks" hidden>Found this useful? <a href="https://github.com/sabre-coder/buck#support">Support this open-source tool</a>.</p>
+    </section>
+    <section id="method" aria-labelledby="why">
+      <h2 id="why">How to read the counts</h2>
+      <div class="columns">
+        <article>
+          <h3>Does every download mean a user?</h3>
+          <p>No. <a href="https://docs.github.com/en/rest/releases/releases#get-a-release-by-tag-name">GitHub reports requests for attached files</a>. Repeat downloads, tests and automated fetches can all contribute. Generated source archives are excluded.</p>
+        </article>
+        <article>
+          <h3>Why check the checksum file?</h3>
+          <p>In <a href="https://github.com/sabre-coder/buck#why-subtract-verification-downloads">our own release</a>, a ZIP, an HTML file and the checksum each gained one request in about 11 minutes. One process could explain all three. Several people could too.</p>
+        </article>
+        <article>
+          <h3>Can this identify a bot?</h3>
+          <p>No. The smallest count remaining on any file limits the number of complete sets. Other requests could still be automated. Counters can lag and cannot identify buyers, revenue or unique people.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+  <footer><span>Built with AI assistance · No analytics or cookies</span>
+    <div><a href="https://github.com/sabre-coder/buck">Source code</a> · <a href="LICENSE.txt">MIT licence</a></div>
+  </footer>
+</body>
+</html>

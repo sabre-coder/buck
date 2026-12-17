@@ -65,6 +65,18 @@ class CounterTests(unittest.TestCase):
         self.assertIn('Inconclusive',lib['table'](seen))
         self.assertNotIn(catalog[1]['repo'],[row['repo'] for row in seen['releases']])
 
+    def test_skill_downloads_have_separate_counters(self):
+        skills=json.loads((ROOT/'skill-catalog.json').read_text(encoding='utf8'))
+        report=json.loads((ROOT/'skill-snapshot.json').read_text(encoding='utf8'))
+        self.assertFalse(report['errors'])
+        self.assertEqual(len(skills),len(report['releases']))
+        self.assertEqual({x['tag'] for x in skills},{'skill-v1.0.0'})
+        self.assertTrue(set(map(lib['github_url'],skills)).isdisjoint(map(lib['github_url'],catalog)))
+        for item,row in zip(skills,report['releases']):
+            model=release(item)
+            model['assets'][0]['download_count']=row['assets'][0]['requests']
+            self.assertEqual(lib['checked'](item,model),row)
+
     def test_saved_snapshot_matches_config(self):
         saved=json.loads((ROOT/'snapshot.json').read_text(encoding='utf8'))
         self.assertFalse(saved['errors'])
